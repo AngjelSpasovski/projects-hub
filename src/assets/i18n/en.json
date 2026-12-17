@@ -6,7 +6,7 @@
     "OPEN_MENU": "Open navigation",
     "COLLAPSE_SIDEBAR": "Collapse sidebar",
     "EXPAND_SIDEBAR": "Expand sidebar",
-    "PORTFOLIO_REPO": "Portfolio repository",
+    "PORTFOLIO_REPO": "Angular portfolio",
     "THEME": "Theme",
     "TITLE": "Projects Hub"
   },
@@ -45,7 +45,7 @@
     "DETAILED": "Detailed",
     "EYEBROW": "Catalog",
     "LIST": "List",
-    "SUBTITLE": "Overview of the small apps that will be migrated and added to this repo.",
+    "SUBTITLE": "A collection of interactive apps built with Angular and TypeScript: games, productivity tools, API dashboards and CRUD workflows.",
     "TITLE": "Project Catalog",
     "VIEW_MODE": "View mode",
     "WIDGETS": {
@@ -820,7 +820,8 @@
       "ALL": "All conditions",
       "CLOUDY": "Cloudy",
       "RAINY": "Rainy",
-      "SUNNY": "Sunny"
+      "SUNNY": "Sunny",
+      "SNOWY": "Snowy"
     },
     "CLEAR_SEARCH": "Clear search",
     "DESCRIPTION": "An API-style weather dashboard with simulated loading, filters, summaries, and fallback states.",

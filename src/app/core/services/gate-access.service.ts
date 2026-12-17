@@ -18,12 +18,6 @@ export class GateAccessService {
   }
 }
 
-export const gateAccessGuard: CanActivateFn = () => {
-  const access = inject(GateAccessService);
-  const router = inject(Router);
-  return access.hasEntered() ? true : router.parseUrl('/welcome');
-};
-
 export const gateWelcomeGuard: CanActivateFn = () => {
   const access = inject(GateAccessService);
   const router = inject(Router);

@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { AdminShellComponent } from './layout/admin-shell/admin-shell.component';
-import { gateAccessGuard, gateWelcomeGuard } from './core/services/gate-access.service';
+import { gateWelcomeGuard } from './core/services/gate-access.service';
 
 export const routes: Routes = [
   {
@@ -18,7 +18,6 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: AdminShellComponent,
-    canActivate: [gateAccessGuard],
     children: [
       {
         path: '',

@@ -1,6 +1,6 @@
 <header class="app-header">
   <div class="header-dashboard-tools">
-    @if (!isDocumentationRoute()) {
+    @if (isDashboardRoute()) {
     <div class="view-switcher" role="group" [attr.aria-label]="'DASHBOARD.VIEW_MODE' | translate">
       <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'DASHBOARD.BIG' | translate" [attr.title]="'DASHBOARD.BIG' | translate" [class.active]="dashboardToolbar.viewMode() === 'big'" (click)="dashboardToolbar.setViewMode('big')">
         <i class="pi pi-table" aria-hidden="true"></i>
@@ -27,14 +27,16 @@
         </div>
       </article>
 
+      @if (dashboardToolbar.dashboardWeather(); as weather) {
       <article class="dashboard-widget weather-widget">
-        <i [class]="dashboardToolbar.dashboardWeather.icon" aria-hidden="true"></i>
+        <i [class]="weather.icon" aria-hidden="true"></i>
         <div>
-          <span>{{ dashboardToolbar.dashboardWeather.city }}</span>
-          <strong>{{ dashboardToolbar.dashboardWeather.temperature }}°C</strong>
-          <small>{{ dashboardToolbar.dashboardWeather.conditionKey | translate }}</small>
+          <span>{{ weather.city }}</span>
+          <strong>{{ weather.temperature }}°C</strong>
+          <small>{{ weather.conditionKey | translate }}</small>
         </div>
       </article>
+      }
     </div>
   </div>
 
