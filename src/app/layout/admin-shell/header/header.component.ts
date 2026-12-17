@@ -4,10 +4,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { filter } from 'rxjs';
 
-import { GateAccessService } from '../../../core/services/gate-access.service';
 import { DashboardToolbarService } from '../../../core/services/dashboard-toolbar.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { ThemeService } from '../../../core/services/theme.service';
+
+/** The card view switcher only makes sense on the catalog page. */
+function isDashboardUrl(url: string): boolean {
+  return url.split(/[?#]/)[0].startsWith('/admin/dashboard');
+}
 
 @Component({
   selector: 'app-header',
@@ -18,11 +22,10 @@ import { ThemeService } from '../../../core/services/theme.service';
 })
 export class HeaderComponent {
   private readonly router = inject(Router);
-  private readonly gateAccess = inject(GateAccessService);
   readonly languageService = inject(LanguageService);
   readonly themeService = inject(ThemeService);
   readonly dashboardToolbar = inject(DashboardToolbarService);
-  readonly isDocumentationRoute = signal(this.router.url.startsWith('/admin/documentation'));
+  readonly isDashboardRoute = signal(isDashboardUrl(this.router.url));
 
   constructor() {
     this.router.events
@@ -31,12 +34,8 @@ export class HeaderComponent {
         takeUntilDestroyed()
       )
       .subscribe((event) => {
-        this.isDocumentationRoute.set(event.urlAfterRedirects.startsWith('/admin/documentation'));
+        this.isDashboardRoute.set(isDashboardUrl(event.urlAfterRedirects));
       });
   }
 
-  leaveMoria(): void {
-    this.gateAccess.leave();
-    void this.router.navigateByUrl('/welcome', { replaceUrl: true });
-  }
 }

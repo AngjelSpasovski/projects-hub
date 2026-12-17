@@ -34,6 +34,10 @@ jobs:
         uses: browser-actions/setup-chrome@v2
       - name: Run unit tests
         run: npm run test -- --watch=false --browsers=ChromeHeadless
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Run end-to-end tests
+        run: npm run test:e2e -- --workers=2 --trace off
       - name: Build for GitHub Pages
         run: npm run build:pages
       - name: Configure Pages

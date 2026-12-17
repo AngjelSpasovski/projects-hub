@@ -16,6 +16,7 @@ export interface PortfolioProject {
   createdAt: string;
   difficulty: ProjectDifficulty;
   layout?: ProjectLayout;
+  featured?: boolean;
   repositoryUrl?: string | null;
   demoUrl?: string | null;
 }

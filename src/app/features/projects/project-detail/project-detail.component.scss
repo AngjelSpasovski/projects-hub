@@ -232,6 +232,24 @@ h2 {
   width: 100%;
 }
 
+// The mini app is created dynamically, so its host element does not carry this
+// component's style scope. Below this height the apps start to overlap
+// themselves; the live area scrolls instead of squeezing them.
+.project-live-wide ::ng-deep > * {
+  display: block;
+  height: 100%;
+  min-height: 36rem;
+}
+
+// Once the mini apps stack into one column they need their natural height;
+// forcing them into the viewport height makes the stacked panels overlap.
+@media (max-width: 1120px) {
+  .project-live-wide ::ng-deep > * {
+    height: auto;
+    min-height: 0;
+  }
+}
+
 .project-component-loading {
   align-items: center;
   color: var(--app-accent);
@@ -261,7 +279,22 @@ h2 {
   }
 
   .project-media {
-    grid-template-columns: 4.25rem minmax(0, 11rem);
+    display: flex;
+    min-height: 0;
+  }
+
+  .project-cover {
+    display: none;
+  }
+
+  .back-link {
+    font-size: 0.78rem;
+    min-height: 2.1rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  .project-description {
+    white-space: normal;
   }
 
   .project-title-row {
@@ -279,11 +312,5 @@ h2 {
 
   .project-meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .project-meta {
-    grid-template-columns: 1fr;
   }
 }

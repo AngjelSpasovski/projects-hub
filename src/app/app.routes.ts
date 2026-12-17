@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 
 import { AdminShellComponent } from './layout/admin-shell/admin-shell.component';
-import { gateAccessGuard, gateWelcomeGuard } from './core/services/gate-access.service';
 
 export const routes: Routes = [
   {
@@ -11,14 +10,11 @@ export const routes: Routes = [
   },
   {
     path: 'welcome',
-    canActivate: [gateWelcomeGuard],
-    loadComponent: () =>
-      import('./features/welcome/moria-gate.component').then((component) => component.MoriaGateComponent)
+    loadComponent: () => import('./features/welcome/intro.component').then((component) => component.IntroComponent)
   },
   {
     path: 'admin',
     component: AdminShellComponent,
-    canActivate: [gateAccessGuard],
     children: [
       {
         path: '',

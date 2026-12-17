@@ -6,16 +6,21 @@ type LanguageChangeGuard = (language: AppLanguage) => boolean;
 
 const STORAGE_KEY = 'projects-hub-language';
 
+/** Macedonian browsers get Macedonian; everyone else starts in English. */
+export function detectBrowserLanguage(languages: readonly string[] = navigator.languages ?? [navigator.language]): AppLanguage {
+  return languages.some((language) => language?.toLowerCase().startsWith('mk')) ? 'mk' : 'en';
+}
+
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   readonly languages: AppLanguage[] = ['mk', 'en'];
-  readonly activeLanguage = signal<AppLanguage>('mk');
+  readonly activeLanguage = signal<AppLanguage>('en');
   private readonly guards = new Set<LanguageChangeGuard>();
 
   constructor(private readonly translate: TranslateService) {
     const savedLanguage = localStorage.getItem(STORAGE_KEY) as AppLanguage | null;
     this.translate.addLangs(this.languages);
-    this.setLanguage(savedLanguage && this.languages.includes(savedLanguage) ? savedLanguage : 'mk', true);
+    this.setLanguage(savedLanguage && this.languages.includes(savedLanguage) ? savedLanguage : detectBrowserLanguage(), true);
   }
 
   setLanguage(language: AppLanguage, skipGuards = false): boolean {
@@ -29,6 +34,7 @@ export class LanguageService {
 
     this.activeLanguage.set(language);
     this.translate.use(language);
+    document.documentElement.lang = language;
     localStorage.setItem(STORAGE_KEY, language);
     return true;
   }

@@ -1,0 +1,22 @@
+<section class="featured-strip" aria-labelledby="featured-title">
+  <div class="featured-heading">
+    <h3 id="featured-title"><i class="pi pi-star-fill" aria-hidden="true"></i>{{ 'DASHBOARD.FEATURED_TITLE' | translate }}</h3>
+    <p>{{ 'DASHBOARD.FEATURED_TEXT' | translate }}</p>
+  </div>
+  <div class="featured-list">
+    @for (project of projects(); track project.id) {
+      <a class="featured-item" [routerLink]="project.route">
+        <img [src]="project.image" alt="" width="160" height="90" />
+        <span class="featured-copy">
+          <small>{{ project.categoryKey | translate }}</small>
+          <strong>{{ project.titleKey | translate }}</strong>
+          <span class="featured-tags">
+            @for (tag of project.tags.slice(0, 2); track tag) {
+              <span>{{ tag }}</span>
+            }
+          </span>
+        </span>
+      </a>
+    }
+  </div>
+</section>

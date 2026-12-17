@@ -6,22 +6,20 @@
     "OPEN_MENU": "Open navigation",
     "COLLAPSE_SIDEBAR": "Collapse sidebar",
     "EXPAND_SIDEBAR": "Expand sidebar",
-    "PORTFOLIO_REPO": "Portfolio repository",
+    "PORTFOLIO_REPO": "Angular portfolio",
     "THEME": "Theme",
-    "TITLE": "Projects Hub"
+    "TITLE": "Projects Hub",
+    "SOURCE_CODE": "Source code on GitHub"
   },
-  "GATE": {
-    "BRAND": "Projects Hub",
-    "INSCRIPTION": "Write FRIEND and enter",
-    "INPUT_LABEL": "Write FRIEND and enter",
-    "ENTER": "Enter",
-    "OPENING": "Opening the gate",
-    "ERROR": "The gate remains closed. Try again.",
-    "FOOTNOTE": "Letter case does not matter.",
-    "FOOTER": "Projects Hub · A portfolio of projects",
-    "CREATOR": "Created by",
-    "EXIT": "Leave through the gate",
-    "EXIT_LABEL": "Leave Projects Hub and return to the gate"
+  "INTRO": {
+    "EYEBROW": "Angular · TypeScript portfolio",
+    "LEAD": "Interactive apps built while learning and polished into one tested, bilingual workspace: games, productivity tools, API dashboards and CRUD workflows.",
+    "FACT_APPS": "interactive apps",
+    "FACT_LANGUAGES": "translated",
+    "FACT_TESTS": "tested",
+    "ENTER": "Explore the projects",
+    "SOURCE": "Source on GitHub",
+    "CREATED_BY": "Created by"
   },
   "NAV": {
     "ADVANCED": "Advanced",
@@ -35,23 +33,23 @@
     "PROJECTS": "Projects"
   },
   "THEMES": {
-    "BLUE": "Blue",
     "DARK": "Dark",
-    "LIGHT": "White",
-    "REALM": "Realm"
+    "LIGHT": "Light"
   },
   "DASHBOARD": {
     "BIG": "Big",
     "DETAILED": "Detailed",
     "EYEBROW": "Catalog",
     "LIST": "List",
-    "SUBTITLE": "Overview of the small apps that will be migrated and added to this repo.",
+    "SUBTITLE": "A collection of interactive apps built with Angular and TypeScript: games, productivity tools, API dashboards and CRUD workflows.",
     "TITLE": "Project Catalog",
     "VIEW_MODE": "View mode",
     "WIDGETS": {
       "CLOCK": "Local time",
       "TITLE": "Dashboard widgets"
-    }
+    },
+    "FEATURED_TITLE": "Featured projects",
+    "FEATURED_TEXT": "The most complete apps: CRUD workflows, state management, charts and persistence."
   },
   "FILTERS": {
     "ALL_CATEGORIES": "All categories",
@@ -74,7 +72,8 @@
     "SORT_UPDATED": "Last updated",
     "TAGS": "Tags",
     "TAGS_PLACEHOLDER": "Select tags",
-    "TITLE": "Catalog filters"
+    "TITLE": "Catalog filters",
+    "TOGGLE": "Filters"
   },
   "CATEGORIES": {
     "API": "API",
@@ -519,7 +518,7 @@
             "TITLE": "Browse the catalog"
           },
           "PREFERENCES": {
-            "BODY": "Switch between Realm, White, Dark, and Blue themes and between Macedonian and English. Supported choices are kept locally in the browser.",
+            "BODY": "Switch between the light and dark themes and between Macedonian and English. Supported choices are kept locally in the browser.",
             "TITLE": "Themes and language"
           },
           "WORKSPACES": {
@@ -820,7 +819,8 @@
       "ALL": "All conditions",
       "CLOUDY": "Cloudy",
       "RAINY": "Rainy",
-      "SUNNY": "Sunny"
+      "SUNNY": "Sunny",
+      "SNOWY": "Snowy"
     },
     "CLEAR_SEARCH": "Clear search",
     "DESCRIPTION": "An API-style weather dashboard with simulated loading, filters, summaries, and fallback states.",

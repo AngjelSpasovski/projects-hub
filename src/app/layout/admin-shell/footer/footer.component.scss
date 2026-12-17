@@ -24,16 +24,16 @@
   color: var(--app-accent-strong);
 }
 
-@media (max-width: 560px) {
+@media (max-width: 720px) {
   .app-footer {
-    column-gap: 0.75rem;
-    grid-template-columns: minmax(0, 1fr) auto;
-    padding: 0.65rem var(--app-space-4);
+    font-size: var(--app-font-size-sm);
+    grid-template-columns: auto;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.45rem var(--app-space-4);
   }
 
-  .app-footer a {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: center;
+  .app-footer > :not(a) {
+    display: none;
   }
 }

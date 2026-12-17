@@ -52,8 +52,10 @@
 }
 
 .photo-stage {
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  overflow: hidden;
+  // The photo row may grow but never shrinks below its caption, so the caption
+  // cannot slide under the slider buttons; the stage scrolls instead.
+  grid-template-rows: auto minmax(auto, 1fr) auto;
+  overflow: auto;
 }
 
 .photo-panel {
@@ -110,7 +112,6 @@ p {
   display: grid;
   gap: 1rem;
   grid-template-rows: minmax(12rem, 1fr) auto;
-  min-height: 0;
   padding: 1rem;
 }
 
@@ -127,7 +128,9 @@ p {
   align-items: center;
   display: flex;
   justify-content: center;
-  min-height: 16rem;
+  // Matches the 12rem minimum row in .hero-photo, so the photo never spills
+  // over the caption below it.
+  min-height: 12rem;
   position: relative;
 }
 

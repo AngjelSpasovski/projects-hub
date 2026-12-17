@@ -1,6 +1,6 @@
 <header class="app-header">
+  @if (isDashboardRoute()) {
   <div class="header-dashboard-tools">
-    @if (!isDocumentationRoute()) {
     <div class="view-switcher" role="group" [attr.aria-label]="'DASHBOARD.VIEW_MODE' | translate">
       <button type="button" class="btn btn-ghost btn-icon" [attr.aria-label]="'DASHBOARD.BIG' | translate" [attr.title]="'DASHBOARD.BIG' | translate" [class.active]="dashboardToolbar.viewMode() === 'big'" (click)="dashboardToolbar.setViewMode('big')">
         <i class="pi pi-table" aria-hidden="true"></i>
@@ -15,7 +15,6 @@
         <span>{{ 'DASHBOARD.DETAILED' | translate }}</span>
       </button>
     </div>
-    }
 
     <div class="dashboard-widgets" [attr.aria-label]="'DASHBOARD.WIDGETS.TITLE' | translate">
       <article class="dashboard-widget clock-widget">
@@ -27,27 +26,32 @@
         </div>
       </article>
 
+      @if (dashboardToolbar.dashboardWeather(); as weather) {
       <article class="dashboard-widget weather-widget">
-        <i [class]="dashboardToolbar.dashboardWeather.icon" aria-hidden="true"></i>
+        <i [class]="weather.icon" aria-hidden="true"></i>
         <div>
-          <span>{{ dashboardToolbar.dashboardWeather.city }}</span>
-          <strong>{{ dashboardToolbar.dashboardWeather.temperature }}°C</strong>
-          <small>{{ dashboardToolbar.dashboardWeather.conditionKey | translate }}</small>
+          <span>{{ weather.city }}</span>
+          <strong>{{ weather.temperature }}°C</strong>
+          <small>{{ weather.conditionKey | translate }}</small>
         </div>
       </article>
+      }
     </div>
   </div>
+  }
 
   <div class="header-actions">
-    <div class="btn-group" role="group" [attr.aria-label]="'APP.THEME' | translate">
+    <div class="btn-group theme-switcher" role="group" [attr.aria-label]="'APP.THEME' | translate">
       @for (theme of themeService.themes; track theme) {
         <button
           type="button"
           class="btn btn-ghost btn-sm btn-icon"
           [class.active]="themeService.activeTheme() === theme"
+          [attr.aria-label]="('THEMES.' + theme.toUpperCase()) | translate"
+          [attr.title]="('THEMES.' + theme.toUpperCase()) | translate"
           (click)="themeService.setTheme(theme)"
         >
-          <i class="pi pi-palette"></i>
+          <i class="pi" [class.pi-sun]="theme === 'light'" [class.pi-moon]="theme === 'dark'" aria-hidden="true"></i>
           <span>{{ ('THEMES.' + theme.toUpperCase()) | translate }}</span>
         </button>
       }
@@ -65,15 +69,5 @@
         </button>
       }
     </div>
-
-    <button
-      type="button"
-      class="btn btn-secondary btn-sm btn-icon leave-button"
-      [attr.aria-label]="'GATE.EXIT_LABEL' | translate"
-      (click)="leaveMoria()"
-    >
-      <i class="pi pi-sign-out" aria-hidden="true"></i>
-      <span>{{ 'GATE.EXIT' | translate }}</span>
-    </button>
   </div>
 </header>

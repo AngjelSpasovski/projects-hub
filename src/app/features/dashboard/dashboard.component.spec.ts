@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -5,21 +7,29 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { DashboardComponent } from './dashboard.component';
 import { PROJECTS } from '../projects/project-registry';
 import { LanguageService } from '../../core/services/language.service';
+import { DASHBOARD_WEATHER_URL } from '../../core/services/dashboard-toolbar.service';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
   let fixture: ComponentFixture<DashboardComponent>;
+  let httpTesting: HttpTestingController;
 
   beforeEach(async () => {
     localStorage.clear();
 
     await TestBed.configureTestingModule({
       imports: [DashboardComponent],
-      providers: [provideRouter([]), provideTranslateService({ lang: 'en', fallbackLang: 'en' })]
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideTranslateService({ lang: 'en', fallbackLang: 'en' })
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(DashboardComponent);
     component = fixture.componentInstance;
+    httpTesting = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
   });
 
@@ -95,8 +105,22 @@ describe('DashboardComponent', () => {
     component.now.set(new Date('2026-07-03T14:05:00'));
 
     expect(component.clockTime()).toContain('02:05');
-    expect(component.dashboardWeather.city).toBe('Skopje');
-    expect(component.dashboardWeather.temperature).toBe(31);
+    httpTesting
+      .expectOne(DASHBOARD_WEATHER_URL)
+      .flush({ current: { temperature_2m: 3.6, weather_code: 3 } });
+
+    expect(component.dashboardWeather()).toEqual({
+      city: 'Skopje',
+      temperature: 4,
+      conditionKey: 'WEATHER.CONDITION.CLOUDY',
+      icon: 'pi pi-cloud'
+    });
+  });
+
+  it('should hide the weather widget when the forecast request fails', () => {
+    httpTesting.expectOne(DASHBOARD_WEATHER_URL).flush('offline', { status: 503, statusText: 'Unavailable' });
+
+    expect(component.dashboardWeather()).toBeNull();
   });
 
   it('should open and close a project preview', () => {

@@ -8,10 +8,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('dashboard catalog supports view switching and project navigation', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN' }).click();
 
-  await expect(page.getByText('Overview of the small apps that will be migrated and added to this repo.')).toBeVisible();
+  await expect(page.getByText('A collection of interactive apps built with Angular and TypeScript: games, productivity tools, API dashboards and CRUD workflows.')).toBeVisible();
   await expect(page.getByText('28 project(s)')).toBeVisible();
 
   await page.getByRole('button', { name: /Detailed/ }).click();
@@ -33,15 +33,13 @@ test('dashboard catalog supports view switching and project navigation', async (
 
 test('theme switcher applies every theme without layout overflow', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 820 });
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(page.getByText('28 project(s)')).toBeVisible();
 
   const themes = [
-    { label: 'Realm', value: 'realm' },
-    { label: 'White', value: 'light' },
-    { label: 'Dark', value: 'dark' },
-    { label: 'Blue', value: 'blue' }
+    { label: 'Light', value: 'light' },
+    { label: 'Dark', value: 'dark' }
   ];
 
   for (const theme of themes) {
@@ -81,7 +79,7 @@ test('theme switcher applies every theme without layout overflow', async ({ page
 });
 
 test('language switch renders Macedonian catalog labels', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
 
   await page.getByRole('button', { name: 'MK' }).click();
 
@@ -92,7 +90,7 @@ test('language switch renders Macedonian catalog labels', async ({ page }) => {
 
 test('mobile sidebar opens and closes after navigation', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
 
   const menuButton = page.getByRole('button', { name: 'Open navigation' });
@@ -110,7 +108,7 @@ test('mobile sidebar opens and closes after navigation', async ({ page }) => {
 });
 
 test('catalog keeps filtered cards compact and tag overlay above cards', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
 
   await page.getByPlaceholder('Search projects, tags, or categories').fill('keyboard events');
@@ -145,7 +143,7 @@ test('catalog keeps filtered cards compact and tag overlay above cards', async (
 });
 
 test('catalog summaries use show more dialog only for long card text', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
 
   await expect(page.getByRole('button', { name: 'Show more' }).first()).toBeVisible();
@@ -169,7 +167,7 @@ test('catalog summaries use show more dialog only for long card text', async ({ 
 
 test('admin shell keeps chrome fixed while dashboard catalog scrolls', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 560 });
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(page.getByText('28 project(s)')).toBeVisible();
 
@@ -203,7 +201,7 @@ test('admin shell keeps chrome fixed while dashboard catalog scrolls', async ({ 
 
 test('dashboard keeps the catalog scroll position at the catalog bottom', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 560 });
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(page.getByText('28 project(s)')).toBeVisible();
 
@@ -224,7 +222,7 @@ test('dashboard keeps the catalog scroll position at the catalog bottom', async 
 
 test('desktop catalog and project workspaces fit without nested scrollbars', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await expect(page.getByText('28 project(s)')).toBeVisible();
 
@@ -307,7 +305,7 @@ test('project detail remains responsive on compact desktop and mobile viewports'
 
 test('mini project refinements keep core interactions stable', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('projects-hub-language', 'en'));
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await expect(page.getByText('28 project(s)')).toBeVisible();
 
   await page.goto('/admin/projects/calculator');
@@ -351,7 +349,7 @@ test('mini project refinements keep core interactions stable', async ({ page }) 
 });
 
 test('JavaScript Quiz completes a randomized workflow and answer review', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'JavaScript Quiz', exact: true }).click();
 
@@ -377,7 +375,7 @@ test('JavaScript Quiz completes a randomized workflow and answer review', async 
 });
 
 test('To-Do List supports task CRUD, filters, and persistence', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'To-Do List', exact: true }).click();
 
@@ -410,7 +408,7 @@ test('To-Do List supports task CRUD, filters, and persistence', async ({ page })
 });
 
 test('Expense Tracker supports entries, filters, chart, and persistence', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Expense Tracker', exact: true }).click();
 
@@ -443,7 +441,7 @@ test('Expense Tracker supports entries, filters, chart, and persistence', async 
 
 test('Documentation is a top-level searchable guide with a compatible legacy redirect', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('projects-hub-language', 'en'));
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await expect(page.locator('.group-trigger[aria-expanded="false"]')).toHaveCount(3);
   const documentationLink = page.locator('a[href="/admin/documentation"]');
   await expect(documentationLink).toContainText('Documentation');
@@ -477,10 +475,8 @@ test('Documentation is a top-level searchable guide with a compatible legacy red
   await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(28);
 
   for (const theme of [
-    { label: 'Realm', value: 'realm' },
-    { label: 'White', value: 'light' },
-    { label: 'Dark', value: 'dark' },
-    { label: 'Blue', value: 'blue' }
+    { label: 'Light', value: 'light' },
+    { label: 'Dark', value: 'dark' }
   ]) {
     await page.getByRole('button', { name: new RegExp(theme.label) }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme.value);
@@ -621,7 +617,7 @@ test('Dev Logger supports validated CRUD and filtering', async ({ page }) => {
 });
 
 test('Movie Search supports search, pagination, selection, and retry state', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Movie Search', exact: true }).click();
 
@@ -644,7 +640,7 @@ test('Movie Search supports search, pagination, selection, and retry state', asy
 });
 
 test('REST Countries supports search, region filters, favorites, and retry state', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'REST Countries', exact: true }).click();
 
@@ -672,7 +668,7 @@ test('REST Countries supports search, region filters, favorites, and retry state
 });
 
 test('Currency Converter supports validation, swap, stale, and retry state', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Currency Converter', exact: true }).click();
 
@@ -680,7 +676,7 @@ test('Currency Converter supports validation, swap, stale, and retry state', asy
   await expect(page.locator('.conversion-result > strong')).toHaveText('MKD\u00a07,688');
 
   await page.getByLabel('Amount').fill('10');
-  await page.getByLabel('To').selectOption('USD');
+  await page.getByRole('combobox', { name: /^To/ }).selectOption('USD');
   await expect(page.locator('.conversion-result > strong')).toHaveText('$10.80');
 
   await page.getByRole('button', { name: 'Swap' }).click();
@@ -712,7 +708,7 @@ test('Quotes API supports typewriter quotes, favorites, and retry state', async 
         removeListener: () => undefined
       }) as MediaQueryList;
   });
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Quotes API', exact: true }).click();
 
@@ -734,7 +730,7 @@ test('Quotes API supports typewriter quotes, favorites, and retry state', async 
 });
 
 test('Sticky Notes supports create, search, pin, edit, delete, and persistence', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Sticky Notes', exact: true }).click();
 
@@ -767,7 +763,7 @@ test('Sticky Notes supports create, search, pin, edit, delete, and persistence',
 });
 
 test('Grocery List supports quantities, categories, filters, and persistence', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Grocery List', exact: true }).click();
 
@@ -804,7 +800,7 @@ test('Grocery List supports quantities, categories, filters, and persistence', a
 });
 
 test('Recipe Book supports recipe selection, creation, and shopping transfer', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Recipe Book', exact: true }).click();
 
@@ -826,7 +822,7 @@ test('Recipe Book supports recipe selection, creation, and shopping transfer', a
 });
 
 test('Flashcards supports reveal, deck creation, review, and persistence', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Flashcards', exact: true }).click();
 
@@ -851,7 +847,7 @@ test('Flashcards supports reveal, deck creation, review, and persistence', async
 });
 
 test('Timer supports custom countdown, pause, resume, completion, and persistence', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Timer', exact: true }).click();
 
@@ -881,7 +877,7 @@ test('Timer supports custom countdown, pause, resume, completion, and persistenc
 });
 
 test('Digital Clock supports timezone, 12-hour mode, refresh, and persistence', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Digital Clock', exact: true }).click();
 
@@ -903,7 +899,7 @@ test('Digital Clock supports timezone, 12-hour mode, refresh, and persistence', 
 });
 
 test('Tip Calculator supports split totals, validation, presets, and reset', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Tip Calculator', exact: true }).click();
 
@@ -928,7 +924,7 @@ test('Tip Calculator supports split totals, validation, presets, and reset', asy
 });
 
 test('Memory Game supports difficulty, matching, completion, and reset', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Memory Game', exact: true }).click();
 
@@ -973,7 +969,7 @@ test('Memory Game supports difficulty, matching, completion, and reset', async (
 });
 
 test('Math 4 Kids supports operations, scoring, feedback, and restart', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Math 4 Kids', exact: true }).click();
 
@@ -1008,7 +1004,7 @@ test('Math 4 Kids supports operations, scoring, feedback, and restart', async ({
 });
 
 test('Music Player supports playlist search, playback state, favorites, and external link', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Music Player', exact: true }).click();
 
@@ -1037,7 +1033,7 @@ test('Music Player supports playlist search, playback state, favorites, and exte
 });
 
 test('Photo Book supports gallery filtering, view switching, slider, and keyboard navigation', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Photo Book', exact: true }).click();
 
@@ -1080,7 +1076,7 @@ test('Photo Book supports gallery filtering, view switching, slider, and keyboar
 });
 
 test('Client Panel supports local client CRUD workflow', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.evaluate(() => localStorage.removeItem('projects-hub-client-panel'));
   await page.reload();
   await page.getByRole('button', { name: 'EN', exact: true }).click();
@@ -1140,7 +1136,7 @@ test('Client Panel supports local client CRUD workflow', async ({ page }) => {
 });
 
 test('Chat App supports room search, sending, offline state, and persistence', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.evaluate(() => localStorage.removeItem('projects-hub-chat-app'));
   await page.reload();
   await page.getByRole('button', { name: 'EN', exact: true }).click();
@@ -1183,7 +1179,7 @@ test('Chat App supports room search, sending, offline state, and persistence', a
 
 test('Chat App stays visually stable across themes and mobile layout', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 820 });
-  await page.goto('/');
+  await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
   await page.getByRole('link', { name: 'Chat App', exact: true }).click();
 
@@ -1191,10 +1187,8 @@ test('Chat App stays visually stable across themes and mobile layout', async ({ 
   await expect(page.locator('.chat-shell')).toBeVisible();
 
   const themes = [
-    { label: 'Realm', value: 'realm' },
-    { label: 'White', value: 'light' },
-    { label: 'Dark', value: 'dark' },
-    { label: 'Blue', value: 'blue' }
+    { label: 'Light', value: 'light' },
+    { label: 'Dark', value: 'dark' }
   ];
 
   for (const theme of themes) {
@@ -1242,4 +1236,44 @@ test('Chat App stays visually stable across themes and mobile layout', async ({ 
   expect(mobileMetrics.pageOverflowX).toBeLessThanOrEqual(1);
   expect(mobileMetrics.shellColumns.split(' ').length).toBe(1);
   expect(mobileMetrics.sendButtonWidth).toBeGreaterThan(mobileMetrics.formContentWidth - 2);
+});
+
+test('intro screen leads into the catalog and project links open directly', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/welcome$/);
+  await expect(page.getByRole('heading', { name: 'Projects Hub', level: 1 })).toBeVisible();
+  await expect(page.getByText('28 interactive apps')).toBeVisible();
+
+  await page.getByRole('link', { name: /Explore the projects/ }).click();
+  await expect(page).toHaveURL(/\/admin\/dashboard$/);
+  await expect(page.getByText('28 project(s)')).toBeVisible();
+
+  await page.goto('/admin/projects/calculator');
+  await expect(page.getByRole('heading', { name: 'Calculator', exact: true })).toBeVisible();
+});
+
+test('dashboard highlights featured projects and keeps mobile filters compact', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/admin/dashboard');
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+
+  const featured = page.getByRole('region', { name: 'Featured projects' });
+  await expect(featured.getByRole('link')).toHaveCount(4);
+  await page.getByPlaceholder('Search projects, tags, or categories').fill('chat');
+  await expect(featured).toBeHidden();
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(featured).toBeVisible();
+
+  await featured.getByRole('link', { name: /Expense Tracker/ }).click();
+  await expect(page.getByRole('heading', { name: 'Expense Tracker', exact: true })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/admin/dashboard');
+  const filtersToggle = page.getByRole('button', { name: 'Filters' });
+  await expect(filtersToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByText('Category', { exact: true })).toBeHidden();
+  await filtersToggle.click();
+  await expect(filtersToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByText('Category', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });

@@ -4,7 +4,7 @@
     <p>{{ 'DASHBOARD.SUBTITLE' | translate }}</p>
   </div>
 
-  <section class="catalog-controls surface-panel" [attr.aria-label]="'FILTERS.TITLE' | translate">
+  <section class="catalog-controls surface-panel" [class.filters-open]="filtersOpen()" [attr.aria-label]="'FILTERS.TITLE' | translate">
     <label class="control-field search-field">
       <span>{{ 'FILTERS.SEARCH' | translate }}</span>
       <span class="search-shell">
@@ -23,6 +23,20 @@
         }
       </span>
     </label>
+
+    <button
+      type="button"
+      class="btn btn-ghost btn-icon filters-toggle"
+      [class.active]="filtersOpen()"
+      [attr.aria-expanded]="filtersOpen()"
+      (click)="toggleFilters()"
+    >
+      <i class="pi pi-sliders-h" aria-hidden="true"></i>
+      <span>{{ 'FILTERS.TOGGLE' | translate }}</span>
+      @if (activeFilterCount()) {
+        <span class="filters-badge">{{ activeFilterCount() }}</span>
+      }
+    </button>
 
     <label class="control-field">
       <span>{{ 'FILTERS.CATEGORY' | translate }}</span>
@@ -119,6 +133,9 @@
         </article>
       }
     } @else {
+      @if (!hasActiveFilters() && featuredProjects.length) {
+        <app-featured-projects [projects]="featuredProjects" />
+      }
       @for (project of filteredProjects(); track project.id) {
         <app-project-card [project]="project" [viewMode]="viewMode()" (preview)="openPreview($event)" />
       } @empty {

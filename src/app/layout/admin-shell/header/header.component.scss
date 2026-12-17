@@ -122,58 +122,38 @@
 
 @media (max-width: 720px) {
   .app-header {
-    align-items: stretch;
-    padding-left: 4.35rem;
-  }
-
-  .header-actions {
-    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    min-height: 4.7rem;
+    padding: 0.5rem 0.75rem 0.5rem 4.35rem;
   }
 
   .header-dashboard-tools {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .view-switcher {
-    align-self: flex-start;
+    flex: 0 1 auto;
+    order: 1;
   }
 
   .dashboard-widgets {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dashboard-widget {
-    min-width: 0;
-  }
-}
-
-@media (max-width: 460px) {
-  .btn-group {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    width: 100%;
-  }
-
-  .btn-group:last-child {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .view-switcher {
-    align-self: stretch;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .view-switcher .btn span {
     display: none;
   }
 
-  .view-switcher .btn {
+  .header-actions {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    order: 2;
+  }
+
+  .view-switcher .btn span,
+  .theme-switcher .btn span {
+    display: none;
+  }
+
+  .view-switcher .btn,
+  .header-actions .btn {
     justify-content: center;
-    min-width: 0;
-    padding-left: 0.35rem;
-    padding-right: 0.35rem;
+    min-width: 2.15rem;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
   }
 }

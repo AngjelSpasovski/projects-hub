@@ -9,6 +9,7 @@ import { LanguageService } from '../../core/services/language.service';
 import { DashboardToolbarService } from '../../core/services/dashboard-toolbar.service';
 import { PortfolioProject } from '../../core/models/project.model';
 import { PROJECTS } from '../projects/project-registry';
+import { FeaturedProjectsComponent } from '../../shared/ui/featured-projects/featured-projects.component';
 import { ProjectCardComponent, ProjectCardViewMode } from '../../shared/ui/project-card/project-card.component';
 import { ProjectPreviewDialogComponent } from '../../shared/ui/project-preview-dialog/project-preview-dialog.component';
 
@@ -33,7 +34,7 @@ const DIFFICULTY_ORDER: Record<PortfolioProject['difficulty'], number> = {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [FormsModule, MultiSelect, ProjectCardComponent, ProjectPreviewDialogComponent, Select, TranslatePipe],
+  imports: [FeaturedProjectsComponent, FormsModule, MultiSelect, ProjectCardComponent, ProjectPreviewDialogComponent, Select, TranslatePipe],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
@@ -52,6 +53,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
   readonly sortMode = signal<DashboardSortMode>('order');
   readonly viewMode = this.dashboardToolbar.viewMode;
   readonly previewProject = signal<PortfolioProject | null>(null);
+  readonly featuredProjects = PROJECTS.filter((project) => project.featured);
+  readonly filtersOpen = signal(false);
+  readonly activeFilterCount = computed(
+    () => (this.selectedCategory() === 'all' ? 0 : 1) + this.selectedTags().length + (this.sortMode() === 'order' ? 0 : 1)
+  );
+  readonly hasActiveFilters = computed(
+    () => this.searchTerm().trim() !== '' || this.selectedCategory() !== 'all' || this.selectedTags().length > 0
+  );
   readonly filterOverlayOptions = {
     hideTransitionOptions: '0ms',
     showTransitionOptions: '80ms ease-out'
@@ -115,6 +124,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   setViewMode(viewMode: ProjectCardViewMode): void {
     this.dashboardToolbar.setViewMode(viewMode);
+  }
+
+  toggleFilters(): void {
+    this.filtersOpen.update((open) => !open);
   }
 
   updateSearchTerm(value: string): void {

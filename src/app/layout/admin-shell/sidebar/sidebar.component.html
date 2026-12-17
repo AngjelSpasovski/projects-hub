@@ -1,7 +1,7 @@
 <aside class="app-sidebar" [class.is-collapsed]="collapsed">
   <div class="sidebar-brand-row">
     <a class="brand" routerLink="/admin/dashboard" [attr.title]="collapsed ? 'Projects Hub' : null">
-      <img class="brand-mark" src="assets/brand/projects-hub-emblem.png" alt="" aria-hidden="true" />
+      <app-brand-mark class="brand-mark" [size]="34" />
       <span class="brand-copy">
         <strong>Projects Hub</strong>
         <small>{{ 'APP.PORTFOLIO_REPO' | translate }}</small>
@@ -97,8 +97,10 @@
     </nav>
   </div>
 
-  <div class="sidebar-signature" role="img" aria-label="Angjel Spasovski in elven-inspired calligraphy">
-    <img class="sidebar-signature-mark" src="assets/brand/elf-script-emblem-source.png" alt="" />
-    <img class="sidebar-signature-name" src="assets/brand/angjel-spasovski-elf-script.png" alt="" />
+  <div class="sidebar-signature">
+    <span>Angjel Spasovski</span>
+    <a href="https://github.com/AngjelSpasovski/projects-hub" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'APP.SOURCE_CODE' | translate">
+      <i class="pi pi-github" aria-hidden="true"></i>
+    </a>
   </div>
 </aside>

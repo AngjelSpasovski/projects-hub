@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ThemeService } from './theme.service';
+import { ThemeService, preferredTheme } from './theme.service';
 
 describe('ThemeService', () => {
   beforeEach(() => {
@@ -9,12 +9,12 @@ describe('ThemeService', () => {
     TestBed.resetTestingModule();
   });
 
-  it('should default to dark theme', () => {
+  it('should follow the system color scheme until a theme is chosen', () => {
     const service = TestBed.inject(ThemeService);
 
-    expect(service.activeTheme()).toBe('dark');
-    expect(document.documentElement.dataset['theme']).toBe('dark');
-    expect(localStorage.getItem('projects-hub-theme')).toBe('dark');
+    expect(service.activeTheme()).toBe(preferredTheme());
+    expect(document.documentElement.dataset['theme']).toBe(preferredTheme());
+    expect(localStorage.getItem('projects-hub-theme')).toBeNull();
   });
 
   it('should restore a saved valid theme', () => {
@@ -26,22 +26,23 @@ describe('ThemeService', () => {
     expect(document.documentElement.dataset['theme']).toBe('dark');
   });
 
-  it('should ignore an invalid saved theme', () => {
-    localStorage.setItem('projects-hub-theme', 'pink');
+  it('should ignore a retired or invalid saved theme', () => {
+    localStorage.setItem('projects-hub-theme', 'realm');
 
     const service = TestBed.inject(ThemeService);
 
-    expect(service.activeTheme()).toBe('dark');
-    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(service.activeTheme()).toBe(preferredTheme());
   });
 
   it('should update the active theme and persist it', () => {
     const service = TestBed.inject(ThemeService);
 
-    service.setTheme('blue');
+    service.setTheme('dark');
+    expect(service.activeTheme()).toBe('dark');
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(localStorage.getItem('projects-hub-theme')).toBe('dark');
 
-    expect(service.activeTheme()).toBe('blue');
-    expect(document.documentElement.dataset['theme']).toBe('blue');
-    expect(localStorage.getItem('projects-hub-theme')).toBe('blue');
+    service.setTheme('light');
+    expect(document.documentElement.dataset['theme']).toBe('light');
   });
 });

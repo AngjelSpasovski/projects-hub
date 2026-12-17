@@ -28,7 +28,7 @@ describe('PROJECTS registry', () => {
       expect(project.titleKey).toMatch(/^PROJECTS\.[A-Z0-9_]+\.TITLE$/);
       expect(project.summaryKey).toMatch(/^PROJECTS\.[A-Z0-9_]+\.SUMMARY$/);
       expect(project.categoryKey).toMatch(/^CATEGORIES\.[A-Z0-9_]+$/);
-      expect(project.image).toMatch(/^assets\/project-covers\/.+\.(png|svg)$/);
+      expect(project.image).toMatch(/^assets\/project-covers\/.+\.(png|svg|webp)$/);
       expect(project.order).toBeGreaterThan(0);
       expect(project.tags.length).toBeGreaterThan(0);
     });
@@ -41,5 +41,13 @@ describe('PROJECTS registry', () => {
       expect(project.createdAt).toMatch(isoDatePattern);
       expect(project.updatedAt).toMatch(isoDatePattern);
     });
+  });
+
+  it('should feature a small set of ready projects for the dashboard', () => {
+    const featured = PROJECTS.filter((project) => project.featured);
+
+    expect(featured.length).toBeGreaterThanOrEqual(2);
+    expect(featured.length).toBeLessThanOrEqual(4);
+    featured.forEach((project) => expect(project.status).toBe('ready'));
   });
 });
