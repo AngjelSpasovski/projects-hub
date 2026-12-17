@@ -5,6 +5,7 @@ import { filter } from 'rxjs';
 
 import { PortfolioProject, ProjectDifficulty } from '../../../core/models/project.model';
 import { PROJECTS } from '../../../features/projects/project-registry';
+import { BrandMarkComponent } from '../../../shared/ui/brand-mark/brand-mark.component';
 
 interface SidebarProjectGroup {
   difficulty: ProjectDifficulty;
@@ -23,7 +24,7 @@ const DIFFICULTY_ORDER: ProjectDifficulty[] = ['beginner', 'intermediate', 'adva
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, TranslatePipe],
+  imports: [BrandMarkComponent, RouterLink, RouterLinkActive, TranslatePipe],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss'
 })

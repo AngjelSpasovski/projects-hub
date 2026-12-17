@@ -8,20 +8,18 @@
     "EXPAND_SIDEBAR": "Expand sidebar",
     "PORTFOLIO_REPO": "Angular portfolio",
     "THEME": "Theme",
-    "TITLE": "Projects Hub"
+    "TITLE": "Projects Hub",
+    "SOURCE_CODE": "Source code on GitHub"
   },
-  "GATE": {
-    "BRAND": "Projects Hub",
-    "INSCRIPTION": "Write FRIEND and enter",
-    "INPUT_LABEL": "Write FRIEND and enter",
-    "ENTER": "Enter",
-    "OPENING": "Opening the gate",
-    "ERROR": "The gate remains closed. Try again.",
-    "FOOTNOTE": "Letter case does not matter.",
-    "FOOTER": "Projects Hub · A portfolio of projects",
-    "CREATOR": "Created by",
-    "EXIT": "Leave through the gate",
-    "EXIT_LABEL": "Leave Projects Hub and return to the gate"
+  "INTRO": {
+    "EYEBROW": "Angular · TypeScript portfolio",
+    "LEAD": "Interactive apps built while learning and polished into one tested, bilingual workspace: games, productivity tools, API dashboards and CRUD workflows.",
+    "FACT_APPS": "interactive apps",
+    "FACT_LANGUAGES": "translated",
+    "FACT_TESTS": "tested",
+    "ENTER": "Explore the projects",
+    "SOURCE": "Source on GitHub",
+    "CREATED_BY": "Created by"
   },
   "NAV": {
     "ADVANCED": "Advanced",
@@ -35,10 +33,8 @@
     "PROJECTS": "Projects"
   },
   "THEMES": {
-    "BLUE": "Blue",
     "DARK": "Dark",
-    "LIGHT": "White",
-    "REALM": "Realm"
+    "LIGHT": "Light"
   },
   "DASHBOARD": {
     "BIG": "Big",
@@ -519,7 +515,7 @@
             "TITLE": "Browse the catalog"
           },
           "PREFERENCES": {
-            "BODY": "Switch between Realm, White, Dark, and Blue themes and between Macedonian and English. Supported choices are kept locally in the browser.",
+            "BODY": "Switch between the light and dark themes and between Macedonian and English. Supported choices are kept locally in the browser.",
             "TITLE": "Themes and language"
           },
           "WORKSPACES": {

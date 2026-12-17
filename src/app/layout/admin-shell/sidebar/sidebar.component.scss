@@ -38,7 +38,7 @@
 
 .sidebar-collapse-button {
   align-items: center;
-  background: var(--app-surface);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--app-radius-md);
   color: var(--app-sidebar-text);
@@ -57,15 +57,13 @@
 }
 
 .brand-mark {
-  background: radial-gradient(circle at 50% 42%, #1d3040 0%, #0a1118 76%);
+  align-items: center;
+  background: var(--brand-ink);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--app-radius-md);
-  border: 1px solid color-mix(in srgb, var(--app-accent) 34%, rgba(255, 255, 255, 0.16));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0.35rem 1rem rgba(0, 0, 0, 0.18);
-  display: block;
-  flex: 0 0 auto;
+  display: flex;
   height: 2.75rem;
-  object-fit: contain;
-  padding: 0.16rem;
+  justify-content: center;
   width: 2.75rem;
 }
 
@@ -155,38 +153,29 @@
 
 .sidebar-signature {
   align-items: center;
-  display: grid;
-  gap: 0.25rem;
-  justify-items: center;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 0.25rem 0.35rem 0.4rem;
-  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--app-sidebar-muted);
+  display: flex;
+  font-size: 0.82rem;
+  justify-content: space-between;
+  padding: 0.75rem 0.5rem 0.25rem;
 }
 
-.sidebar-signature::before {
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--app-accent) 13%, transparent), transparent 70%);
-  content: '';
-  inset: 0 -10%;
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
+.sidebar-signature a {
+  align-items: center;
+  border-radius: var(--app-radius-sm);
+  color: var(--app-sidebar-muted);
+  display: inline-flex;
+  font-size: 1.1rem;
+  height: 2.25rem;
+  justify-content: center;
+  width: 2.25rem;
 }
 
-.sidebar-signature-mark {
-  display: block;
-  filter: invert(1) sepia(0.25) saturate(1.7) hue-rotate(155deg);
-  mix-blend-mode: screen;
-  opacity: 0.14;
-  width: min(8.5rem, 76%);
-}
-
-.sidebar-signature-name {
-  display: block;
-  filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--app-accent) 24%, transparent));
-  max-width: 100%;
-  opacity: 0.72;
-  width: min(11rem, 88%);
+.sidebar-signature a:hover,
+.sidebar-signature a:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--app-sidebar-text);
 }
 
 .project-tree {

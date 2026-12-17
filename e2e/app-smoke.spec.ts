@@ -38,10 +38,8 @@ test('theme switcher applies every theme without layout overflow', async ({ page
   await expect(page.getByText('28 project(s)')).toBeVisible();
 
   const themes = [
-    { label: 'Realm', value: 'realm' },
-    { label: 'White', value: 'light' },
-    { label: 'Dark', value: 'dark' },
-    { label: 'Blue', value: 'blue' }
+    { label: 'Light', value: 'light' },
+    { label: 'Dark', value: 'dark' }
   ];
 
   for (const theme of themes) {
@@ -477,10 +475,8 @@ test('Documentation is a top-level searchable guide with a compatible legacy red
   await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(28);
 
   for (const theme of [
-    { label: 'Realm', value: 'realm' },
-    { label: 'White', value: 'light' },
-    { label: 'Dark', value: 'dark' },
-    { label: 'Blue', value: 'blue' }
+    { label: 'Light', value: 'light' },
+    { label: 'Dark', value: 'dark' }
   ]) {
     await page.getByRole('button', { name: new RegExp(theme.label) }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme.value);
@@ -1191,10 +1187,8 @@ test('Chat App stays visually stable across themes and mobile layout', async ({ 
   await expect(page.locator('.chat-shell')).toBeVisible();
 
   const themes = [
-    { label: 'Realm', value: 'realm' },
-    { label: 'White', value: 'light' },
-    { label: 'Dark', value: 'dark' },
-    { label: 'Blue', value: 'blue' }
+    { label: 'Light', value: 'light' },
+    { label: 'Dark', value: 'dark' }
   ];
 
   for (const theme of themes) {
@@ -1242,4 +1236,18 @@ test('Chat App stays visually stable across themes and mobile layout', async ({ 
   expect(mobileMetrics.pageOverflowX).toBeLessThanOrEqual(1);
   expect(mobileMetrics.shellColumns.split(' ').length).toBe(1);
   expect(mobileMetrics.sendButtonWidth).toBeGreaterThan(mobileMetrics.formContentWidth - 2);
+});
+
+test('intro screen leads into the catalog and project links open directly', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/welcome$/);
+  await expect(page.getByRole('heading', { name: 'Projects Hub', level: 1 })).toBeVisible();
+  await expect(page.getByText('28 interactive apps')).toBeVisible();
+
+  await page.getByRole('link', { name: /Explore the projects/ }).click();
+  await expect(page).toHaveURL(/\/admin\/dashboard$/);
+  await expect(page.getByText('28 project(s)')).toBeVisible();
+
+  await page.goto('/admin/projects/calculator');
+  await expect(page.getByRole('heading', { name: 'Calculator', exact: true })).toBeVisible();
 });

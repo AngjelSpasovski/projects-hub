@@ -1,0 +1,44 @@
+<main class="intro" aria-labelledby="intro-title">
+  <div class="intro-grid" aria-hidden="true"></div>
+
+  <nav class="language-switch" [attr.aria-label]="'APP.LANGUAGE' | translate">
+    @for (language of languageService.languages; track language) {
+      <button
+        type="button"
+        [class.active]="languageService.activeLanguage() === language"
+        [attr.aria-pressed]="languageService.activeLanguage() === language"
+        (click)="languageService.setLanguage(language)"
+      >{{ language.toUpperCase() }}</button>
+    }
+  </nav>
+
+  <section class="intro-content">
+    <app-brand-mark [size]="88" [animated]="true" />
+
+    <p class="eyebrow">{{ 'INTRO.EYEBROW' | translate }}</p>
+    <h1 id="intro-title">Projects Hub</h1>
+    <p class="lead">{{ 'INTRO.LEAD' | translate }}</p>
+
+    <ul class="facts">
+      <li><strong>{{ projectCount }}</strong> {{ 'INTRO.FACT_APPS' | translate }}</li>
+      <li><strong>EN · MK</strong> {{ 'INTRO.FACT_LANGUAGES' | translate }}</li>
+      <li><strong>Unit + e2e</strong> {{ 'INTRO.FACT_TESTS' | translate }}</li>
+    </ul>
+
+    <div class="actions">
+      <a class="btn btn-primary intro-enter" routerLink="/admin/dashboard">
+        <span>{{ 'INTRO.ENTER' | translate }}</span>
+        <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </a>
+      <a class="btn btn-secondary" [href]="repositoryUrl" target="_blank" rel="noopener noreferrer">
+        <i class="pi pi-github" aria-hidden="true"></i>
+        <span>{{ 'INTRO.SOURCE' | translate }}</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="intro-footer">
+    <span>{{ 'INTRO.CREATED_BY' | translate }} Angjel Spasovski</span>
+    <a href="mailto:angjel.spasovski@gmail.com">angjel.spasovski&#64;gmail.com</a>
+  </footer>
+</main>

@@ -20,4 +20,4 @@ The component keeps Firebase and Socket.io out of the first implementation. A fu
 ## Verification
 
 - Unit coverage checks demo state loading, search, sending, validation, persistence, and reset.
-- Playwright coverage checks room selection, message send, search, offline validation, visual stability across Realm, White, Dark, and Blue themes, and mobile fit.
+- Playwright coverage checks room selection, message send, search, offline validation, visual stability across the light and dark themes, and mobile fit.
