@@ -1,27 +1,30 @@
-import { Component, OnDestroy, computed, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
+
+import {
+  WeatherApiService,
+  WeatherCity,
+  WeatherCondition,
+  WeatherLocation
+} from '../../../core/api/weather-api.service';
 import { AsyncStatePanelComponent } from '../../../shared/ui/async-state-panel/async-state-panel.component';
 
-type WeatherCondition = 'sunny' | 'cloudy' | 'rainy';
 type WeatherFilter = 'all' | WeatherCondition;
 type WeatherLoadState = 'idle' | 'loading' | 'ready' | 'error';
+type WeatherSource = 'live' | 'sample';
 
-interface WeatherCity {
-  city: string;
-  condition: WeatherCondition;
-  country: string;
-  description: string;
-  feelsLike: number;
-  forecast: number[];
-  humidity: number;
-  pressure: number;
-  temperature: number;
-  visibility: number;
-  wind: number;
-}
+const LOCATIONS: readonly WeatherLocation[] = [
+  { city: 'Skopje', country: 'MK', latitude: 41.9981, longitude: 21.4254 },
+  { city: 'Ohrid', country: 'MK', latitude: 41.1172, longitude: 20.8019 },
+  { city: 'Bitola', country: 'MK', latitude: 41.0297, longitude: 21.3292 },
+  { city: 'Strumica', country: 'MK', latitude: 41.4378, longitude: 22.6427 },
+  { city: 'Mavrovo', country: 'MK', latitude: 41.6531, longitude: 20.7367 }
+];
 
-const WEATHER_DATA: WeatherCity[] = [
+/** Bundled fallback shown when the live service cannot be reached. */
+export const WEATHER_SAMPLE: WeatherCity[] = [
   {
     city: 'Skopje',
     condition: 'sunny',
@@ -96,15 +99,18 @@ const WEATHER_DATA: WeatherCity[] = [
   templateUrl: './weather.component.html',
   styleUrl: './weather.component.scss'
 })
-export class WeatherComponent implements OnDestroy {
+export class WeatherComponent {
+  private readonly weatherApi = inject(WeatherApiService);
+
   readonly cities = signal<WeatherCity[]>([]);
   readonly filter = signal<WeatherFilter>('all');
   readonly loadState = signal<WeatherLoadState>('idle');
   readonly lastUpdated = signal<string | null>(null);
   readonly searchTerm = signal('');
   readonly stale = signal(false);
+  readonly source = signal<WeatherSource | null>(null);
 
-  private loadTimer: ReturnType<typeof setTimeout> | null = null;
+  private request: Subscription | null = null;
 
   readonly filteredCities = computed(() => {
     const selectedFilter = this.filter();
@@ -153,31 +159,26 @@ export class WeatherComponent implements OnDestroy {
   });
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.request?.unsubscribe());
     this.loadWeather();
   }
 
-  ngOnDestroy(): void {
-    this.clearTimer();
-  }
-
-  loadWeather(delay = 350): void {
-    this.clearTimer();
+  loadWeather(): void {
+    this.request?.unsubscribe();
     this.loadState.set('loading');
 
-    this.loadTimer = setTimeout(() => {
-      this.cities.set(WEATHER_DATA);
-      this.lastUpdated.set(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-      this.loadState.set('ready');
-      this.stale.set(false);
-      this.loadTimer = null;
-    }, delay);
+    this.request = this.weatherApi.getCities(LOCATIONS).subscribe({
+      next: (cities) => this.showCities(cities, 'live'),
+      error: () => this.showCities(WEATHER_SAMPLE, 'sample')
+    });
   }
 
   simulateApiFailure(): void {
-    this.clearTimer();
+    this.request?.unsubscribe();
     this.cities.set([]);
     this.loadState.set('error');
     this.lastUpdated.set(null);
+    this.source.set(null);
     this.stale.set(true);
   }
 
@@ -197,7 +198,8 @@ export class WeatherComponent implements OnDestroy {
     return {
       sunny: 'pi pi-sun',
       cloudy: 'pi pi-cloud',
-      rainy: 'pi pi-cloud-download'
+      rainy: 'pi pi-cloud-download',
+      snowy: 'pi pi-asterisk'
     }[condition];
   }
 
@@ -215,10 +217,18 @@ export class WeatherComponent implements OnDestroy {
     return 'WEATHER.TREND.STABLE';
   }
 
-  private clearTimer(): void {
-    if (this.loadTimer) {
-      clearTimeout(this.loadTimer);
-      this.loadTimer = null;
-    }
+  /** Bar width in percent, scaled between the coldest and warmest day so negative temperatures still render. */
+  forecastWidth(temperature: number, forecast: readonly number[]): number {
+    const min = Math.min(...forecast);
+    const max = Math.max(...forecast);
+    return max === min ? 100 : Math.round(35 + ((temperature - min) / (max - min)) * 65);
+  }
+
+  private showCities(cities: WeatherCity[], source: WeatherSource): void {
+    this.cities.set(cities);
+    this.source.set(source);
+    this.lastUpdated.set(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    this.loadState.set('ready');
+    this.stale.set(source === 'sample');
   }
 }

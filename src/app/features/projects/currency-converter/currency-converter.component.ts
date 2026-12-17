@@ -1,12 +1,16 @@
-import { Component, OnDestroy, computed, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { Subscription } from 'rxjs';
+
+import { ExchangeRatesApiService } from '../../../core/api/exchange-rates-api.service';
 import { AsyncStatePanelComponent } from '../../../shared/ui/async-state-panel/async-state-panel.component';
 
 type CurrencyCode = 'EUR' | 'USD' | 'GBP' | 'MKD' | 'CHF' | 'JPY';
 type RatesLoadState = 'idle' | 'loading' | 'ready' | 'error';
+type RatesSource = 'live' | 'sample';
 
 interface CurrencyOption {
   code: CurrencyCode;
@@ -23,11 +27,16 @@ const CURRENCIES: CurrencyOption[] = [
   { code: 'JPY', symbol: '¥', nameKey: 'CURRENCY_CONVERTER.CURRENCIES.JPY' }
 ];
 
+/** The denar is pegged to the euro and is not part of the ECB reference set, so it stays fixed. */
+const MKD_PER_EUR = 61.5;
+const LIVE_CODES: readonly CurrencyCode[] = ['USD', 'GBP', 'CHF', 'JPY'];
+
+/** Bundled fallback used when the live service cannot be reached. */
 const EUR_RATES: Record<CurrencyCode, number> = {
   EUR: 1,
   USD: 1.08,
   GBP: 0.85,
-  MKD: 61.5,
+  MKD: MKD_PER_EUR,
   CHF: 0.95,
   JPY: 170.25
 };
@@ -39,7 +48,9 @@ const EUR_RATES: Record<CurrencyCode, number> = {
   templateUrl: './currency-converter.component.html',
   styleUrl: './currency-converter.component.scss'
 })
-export class CurrencyConverterComponent implements OnDestroy {
+export class CurrencyConverterComponent {
+  private readonly ratesApi = inject(ExchangeRatesApiService);
+
   readonly currencies = CURRENCIES;
   readonly rates = signal<Record<CurrencyCode, number>>({ ...EUR_RATES });
   readonly loadState = signal<RatesLoadState>('idle');
@@ -48,8 +59,11 @@ export class CurrencyConverterComponent implements OnDestroy {
   readonly toCurrency = signal<CurrencyCode>('MKD');
   readonly lastUpdated = signal<Date | null>(null);
   readonly stale = signal(false);
+  readonly source = signal<RatesSource | null>(null);
+  /** ECB reference date of the live rates. */
+  readonly ratesDate = signal<string | null>(null);
 
-  private loadTimer: ReturnType<typeof setTimeout> | null = null;
+  private request: Subscription | null = null;
 
   readonly amountError = computed(() => {
     const amount = this.amount();
@@ -81,24 +95,24 @@ export class CurrencyConverterComponent implements OnDestroy {
   readonly inverseRate = computed(() => 1 / this.exchangeRate());
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => this.request?.unsubscribe());
     this.loadRates();
   }
 
-  ngOnDestroy(): void {
-    this.clearTimer();
-  }
-
-  loadRates(delay = 300): void {
-    this.clearTimer();
+  loadRates(): void {
+    this.request?.unsubscribe();
     this.loadState.set('loading');
 
-    this.loadTimer = setTimeout(() => {
-      this.rates.set({ ...EUR_RATES });
-      this.lastUpdated.set(new Date());
-      this.stale.set(false);
-      this.loadState.set('ready');
-      this.loadTimer = null;
-    }, delay);
+    this.request = this.ratesApi.getEuroRates(LIVE_CODES).subscribe({
+      next: ({ date, rates }) => {
+        this.rates.set({ ...EUR_RATES, ...pickRates(rates), EUR: 1, MKD: MKD_PER_EUR });
+        this.finishLoading('live', date);
+      },
+      error: () => {
+        this.rates.set({ ...EUR_RATES });
+        this.finishLoading('sample', null);
+      }
+    });
   }
 
   markStale(): void {
@@ -106,7 +120,7 @@ export class CurrencyConverterComponent implements OnDestroy {
   }
 
   simulateApiFailure(): void {
-    this.clearTimer();
+    this.request?.unsubscribe();
     this.loadState.set('error');
     this.stale.set(true);
   }
@@ -142,10 +156,17 @@ export class CurrencyConverterComponent implements OnDestroy {
     return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4, minimumFractionDigits: 4 }).format(value);
   }
 
-  private clearTimer(): void {
-    if (this.loadTimer) {
-      clearTimeout(this.loadTimer);
-      this.loadTimer = null;
-    }
+  private finishLoading(source: RatesSource, date: string | null): void {
+    this.source.set(source);
+    this.ratesDate.set(date);
+    this.lastUpdated.set(new Date());
+    this.stale.set(source === 'sample');
+    this.loadState.set('ready');
   }
+}
+
+function pickRates(rates: Record<string, number>): Partial<Record<CurrencyCode, number>> {
+  return Object.fromEntries(
+    LIVE_CODES.filter((code) => Number.isFinite(rates[code]) && rates[code] > 0).map((code) => [code, rates[code]])
+  );
 }

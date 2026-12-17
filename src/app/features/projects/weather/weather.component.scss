@@ -120,6 +120,14 @@ dt {
   text-transform: uppercase;
 }
 
+.summary-row small.data-source {
+  color: #059669;
+}
+
+.summary-row small.data-source.sample {
+  color: #b45309;
+}
+
 .featured-weather {
   align-items: center;
   background: linear-gradient(135deg, var(--project-shell), var(--project-surface));

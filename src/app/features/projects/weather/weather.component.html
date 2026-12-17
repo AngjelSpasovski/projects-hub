@@ -27,6 +27,7 @@
           <option value="sunny">{{ 'WEATHER.CONDITION.SUNNY' | translate }}</option>
           <option value="cloudy">{{ 'WEATHER.CONDITION.CLOUDY' | translate }}</option>
           <option value="rainy">{{ 'WEATHER.CONDITION.RAINY' | translate }}</option>
+          <option value="snowy">{{ 'WEATHER.CONDITION.SNOWY' | translate }}</option>
         </select>
       </label>
 
@@ -75,8 +76,10 @@
           <span>{{ 'WEATHER.UPDATED' | translate }}</span>
           <strong>
             {{ lastUpdated() || '-' }}
-            @if (stale()) {
-              <small>{{ 'WEATHER.STALE' | translate }}</small>
+            @if (source(); as dataSource) {
+              <small class="data-source" [class.sample]="dataSource === 'sample'">
+                {{ (dataSource === 'live' ? 'WEATHER.SOURCE_LIVE' : 'WEATHER.SOURCE_SAMPLE') | translate }}
+              </small>
             }
           </strong>
         </div>
@@ -90,7 +93,7 @@
           <div class="featured-copy">
             <span>{{ 'WEATHER.FEATURED' | translate }}</span>
             <h3>{{ featured.city }}, {{ featured.country }}</h3>
-            <p>{{ featured.description }}</p>
+            <p>{{ featured.description | translate }}</p>
           </div>
           <div class="featured-temp">
             <strong>{{ featured.temperature }}&deg;C</strong>
@@ -109,7 +112,7 @@
               </div>
               <h3>{{ city.city }}</h3>
               <strong>{{ city.temperature }}&deg;C</strong>
-              <p>{{ city.description }}</p>
+              <p>{{ city.description | translate }}</p>
               <dl>
                 <div>
                   <dt>{{ 'WEATHER.HUMIDITY' | translate }}</dt>
@@ -141,7 +144,7 @@
                 <div>
                   <span>{{ 'WEATHER.FORECAST_DAY' | translate:{ day: $index + 1 } }}</span>
                   <strong>{{ temp }}&deg;C</strong>
-                  <i [style.width.%]="temp * 2.4"></i>
+                  <i [style.width.%]="forecastWidth(temp, selectedCity.forecast)"></i>
                 </div>
               }
             </div>

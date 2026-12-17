@@ -1,10 +1,14 @@
 ﻿import { expect, test } from '@playwright/test';
 
+const LIVE_API_HOSTS = /api\.open-meteo\.com|api\.frankfurter\.dev/;
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.clear();
     window.sessionStorage.clear();
   });
+  // Keep runs deterministic: live APIs are offline by default, so the apps show their bundled sample data.
+  await page.route(LIVE_API_HOSTS, (route) => route.abort());
 });
 
 test('dashboard catalog supports view switching and project navigation', async ({ page }) => {
@@ -151,7 +155,7 @@ test('catalog summaries use show more dialog only for long card text', async ({ 
 
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('Randomized JavaScript challenge');
+  await expect(dialog).toContainText('Live weather for five Macedonian cities');
 
   const dialogBody = page.locator('.summary-dialog-content');
   await expect(dialogBody).toBeVisible();
@@ -1186,4 +1190,40 @@ test('dashboard highlights featured projects and keeps mobile filters compact', 
   await expect(filtersToggle).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByText('Category', { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('Weather and Currency Converter show live API data when the services respond', async ({ page }) => {
+  await page.unroute(LIVE_API_HOSTS);
+  await page.route(/api\.open-meteo\.com/, (route) => {
+    const city = (temperature: number, code: number) => ({
+      current: {
+        temperature_2m: temperature,
+        apparent_temperature: temperature - 3,
+        relative_humidity_2m: 80,
+        surface_pressure: 1015,
+        wind_speed_10m: 7,
+        weather_code: code,
+        visibility: 20000
+      },
+      daily: { temperature_2m_max: [temperature, temperature + 1, temperature - 1, temperature] }
+    });
+    const body = route.request().url().includes('latitude=41.9981,') ? [city(2, 3), city(4, 0), city(-1, 73), city(6, 61), city(-5, 71)] : city(2, 3);
+    return route.fulfill({ json: body });
+  });
+  await page.route(/api\.frankfurter\.dev/, (route) =>
+    route.fulfill({ json: { amount: 1, base: 'EUR', date: '2026-12-17', rates: { USD: 1.2, GBP: 0.85, CHF: 0.94, JPY: 160 } } })
+  );
+
+  await page.goto('/admin/projects/weather');
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(page.getByText('Live · Open-Meteo')).toBeVisible();
+  await expect(page.locator('.weather-card')).toHaveCount(5);
+  await page.locator('.toolbar select').selectOption('snowy');
+  await expect(page.locator('.weather-card h3')).toHaveText(['Bitola', 'Mavrovo']);
+
+  await page.goto('/admin/projects/currency-converter');
+  await expect(page.getByText('ECB rates · 2026-12-17')).toBeVisible();
+  await page.getByLabel('Amount').fill('10');
+  await page.getByRole('combobox', { name: /^To/ }).selectOption('USD');
+  await expect(page.locator('.conversion-result > strong')).toHaveText('$12.00');
 });

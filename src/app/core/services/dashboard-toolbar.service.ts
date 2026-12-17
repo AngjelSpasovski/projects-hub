@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { LanguageService } from './language.service';
 import { ProjectCardViewMode } from '../../shared/ui/project-card/project-card.component';
+import { WeatherCondition, weatherConditionFromCode } from '../api/weather-api.service';
 
 const VIEW_MODE_STORAGE_KEY = 'projects-hub-dashboard-view-mode';
 
@@ -23,13 +24,16 @@ interface OpenMeteoCurrentResponse {
 }
 
 /** Maps a WMO weather code (as returned by Open-Meteo) to a translation key and icon. */
+const CONDITION_ICONS: Record<WeatherCondition, string> = {
+  sunny: 'pi pi-sun',
+  cloudy: 'pi pi-cloud',
+  rainy: 'pi pi-cloud-download',
+  snowy: 'pi pi-asterisk'
+};
+
 export function describeWeatherCode(code: number): Pick<DashboardWeather, 'conditionKey' | 'icon'> {
-  if (code <= 1) return { conditionKey: 'WEATHER.CONDITION.SUNNY', icon: 'pi pi-sun' };
-  if (code <= 48) return { conditionKey: 'WEATHER.CONDITION.CLOUDY', icon: 'pi pi-cloud' };
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
-    return { conditionKey: 'WEATHER.CONDITION.SNOWY', icon: 'pi pi-asterisk' };
-  }
-  return { conditionKey: 'WEATHER.CONDITION.RAINY', icon: 'pi pi-cloud-download' };
+  const condition = weatherConditionFromCode(code);
+  return { conditionKey: `WEATHER.CONDITION.${condition.toUpperCase()}`, icon: CONDITION_ICONS[condition] };
 }
 
 @Injectable({ providedIn: 'root' })

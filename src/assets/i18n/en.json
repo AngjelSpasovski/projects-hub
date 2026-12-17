@@ -97,7 +97,7 @@
     },
     "WEATHER": {
       "TITLE": "Weather App",
-      "SUMMARY": "API-driven project shell for cards, filters, loading states, and error handling."
+      "SUMMARY": "Live weather for five Macedonian cities from Open-Meteo, with filters, a 4-day forecast and a labelled offline fallback."
     },
     "JAVASCRIPT_QUIZ": {
       "TITLE": "JavaScript Quiz",
@@ -126,7 +126,7 @@
     },
     "CURRENCY_CONVERTER": {
       "TITLE": "Currency Converter",
-      "SUMMARY": "Rates API style converter with amount validation, currency swap, loading, stale, and retry states."
+      "SUMMARY": "Converter using live ECB reference rates (Frankfurter), with validation, swap, stale and retry states."
     },
     "QUOTES_API": {
       "TITLE": "Quotes API",
@@ -335,7 +335,8 @@
         "LOCAL_BROWSER": "Persisted data belongs to the current browser and is not synchronized across devices or accounts.",
         "LOCAL_SESSION": "Interactive state is local to the current session and resets when the workspace is reloaded.",
         "NO_BACKEND": "This is a static-safe local demo without authentication, shared records, realtime transport, or private data.",
-        "SIMULATED_API": "The project uses a deterministic local dataset and does not currently request live third-party data."
+        "SIMULATED_API": "The project uses a deterministic local dataset and does not currently request live third-party data.",
+        "LIVE_WITH_FALLBACK": "Uses a free public API without a key (Open-Meteo or the ECB rates via Frankfurter). If it cannot be reached, labelled sample data is shown instead."
       },
       "STORAGE": {
         "LOCAL_STORAGE": "Signals manage reactive state and LocalStorage preserves supported demo data or preferences.",
@@ -766,7 +767,12 @@
       "SNOWY": "Snowy"
     },
     "CLEAR_SEARCH": "Clear search",
-    "DESCRIPTION": "An API-style weather dashboard with simulated loading, filters, summaries, and fallback states.",
+    "DESCRIPTION": {
+      "SUNNY": "Clear or mostly clear sky.",
+      "CLOUDY": "Cloudy or overcast, possibly foggy.",
+      "RAINY": "Rain, drizzle or showers.",
+      "SNOWY": "Snowfall or snow showers."
+    },
     "EMPTY_TEXT": "Select another weather condition to show city cards.",
     "EMPTY_TITLE": "No cities for this filter",
     "ERROR_TEXT": "The simulated API request failed. Retry to reload the local forecast data.",
@@ -774,7 +780,7 @@
     "FEATURES": {
       "ERRORS": "Error and retry states are visible without needing a real API failure.",
       "FILTERS": "Condition filters and summaries update from the loaded data.",
-      "LOADING": "A simulated fetch shows loading skeletons before cards render."
+      "LOADING": "Live conditions for five Macedonian cities load from Open-Meteo in a single request."
     },
     "FEATURED": "Featured city",
     "FEELS_LIKE": "Feels like {{value}}°C",
@@ -791,7 +797,6 @@
     "SEARCH_PLACEHOLDER": "Search city or country",
     "SHOW_ERROR": "Show error",
     "SIMULATE_FAILURE": "Simulate API failure",
-    "STALE": "Stale",
     "TEST_ERROR": "Test error state",
     "TITLE": "Weather Dashboard",
     "TREND": {
@@ -802,7 +807,9 @@
     "UPDATED": "Updated",
     "VISIBILITY": "Visibility",
     "WARMEST": "Warmest city",
-    "WIND": "Wind"
+    "WIND": "Wind",
+    "SOURCE_LIVE": "Live · Open-Meteo",
+    "SOURCE_SAMPLE": "Sample data · live service unavailable"
   },
   "JAVASCRIPT_QUIZ": {
     "ARIA_LABEL": "Interactive JavaScript quiz",
@@ -1219,7 +1226,7 @@
     "ERROR_TEXT": "The simulated rates API request failed. Retry to reload the local exchange rates.",
     "ERROR_TITLE": "Exchange rates unavailable",
     "FEATURES": {
-      "REFRESH": "Refresh and stale states model the lifecycle of external exchange-rate data.",
+      "REFRESH": "Refresh loads the latest ECB reference rates; stale and sample states are labelled.",
       "SWAP": "The source and target currencies can be swapped instantly.",
       "VALIDATION": "The amount field protects the conversion from invalid values."
     },
@@ -1240,7 +1247,9 @@
     "TEST_ERROR": "Test error",
     "TITLE": "Currency Converter",
     "TO": "To",
-    "UPDATED": "Updated"
+    "UPDATED": "Updated",
+    "SOURCE_LIVE": "ECB rates · {{date}}",
+    "SOURCE_SAMPLE": "Sample rates · live service unavailable"
   },
   "QUOTES_API": {
     "ADD_FAVORITE": "Add favorite",

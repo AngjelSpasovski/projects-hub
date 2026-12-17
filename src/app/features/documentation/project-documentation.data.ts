@@ -3,6 +3,7 @@ import type { ProjectDocumentation } from './documentation.models';
 const localSession = 'DOCUMENTATION.PROJECT_GUIDANCE.LIMITATIONS.LOCAL_SESSION';
 const localBrowser = 'DOCUMENTATION.PROJECT_GUIDANCE.LIMITATIONS.LOCAL_BROWSER';
 const simulatedApi = 'DOCUMENTATION.PROJECT_GUIDANCE.LIMITATIONS.SIMULATED_API';
+const liveFallback = 'DOCUMENTATION.PROJECT_GUIDANCE.LIMITATIONS.LIVE_WITH_FALLBACK';
 const externalMedia = 'DOCUMENTATION.PROJECT_GUIDANCE.LIMITATIONS.EXTERNAL_MEDIA';
 const bundledAssets = 'DOCUMENTATION.PROJECT_GUIDANCE.LIMITATIONS.BUNDLED_ASSETS';
 const noBackend = 'DOCUMENTATION.PROJECT_GUIDANCE.LIMITATIONS.NO_BACKEND';
@@ -49,7 +50,7 @@ export const PROJECT_DOCUMENTATION: readonly ProjectDocumentation[] = [
     'WEATHER.FEATURES.FILTERS',
     'WEATHER.FEATURES.LOADING',
     'WEATHER.FEATURES.ERRORS'
-  ], { integration: 'api-style', limitationKey: simulatedApi, futureKey: liveApi }),
+  ], { integration: 'api-style', limitationKey: liveFallback }),
   projectDocumentation('javascript-quiz', [
     'DOCUMENTATION.PROJECT_FEATURES.JAVASCRIPT_QUIZ.QUESTIONS',
     'DOCUMENTATION.PROJECT_FEATURES.JAVASCRIPT_QUIZ.TIMER',
@@ -80,7 +81,7 @@ export const PROJECT_DOCUMENTATION: readonly ProjectDocumentation[] = [
     'CURRENCY_CONVERTER.FEATURES.VALIDATION',
     'CURRENCY_CONVERTER.FEATURES.SWAP',
     'CURRENCY_CONVERTER.FEATURES.REFRESH'
-  ], { integration: 'api-style', limitationKey: simulatedApi, futureKey: liveApi }),
+  ], { integration: 'api-style', limitationKey: liveFallback }),
   projectDocumentation('quotes-api', [
     'QUOTES_API.FEATURES.STATES',
     'QUOTES_API.FEATURES.FAVORITES',

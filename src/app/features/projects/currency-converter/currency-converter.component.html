@@ -93,6 +93,15 @@
             <article>
               <span>{{ 'CURRENCY_CONVERTER.UPDATED' | translate }}</span>
               <strong>{{ lastUpdated() ? (lastUpdated() | date: 'shortTime') : '-' }}</strong>
+              @if (source(); as dataSource) {
+                <small class="data-source" [class.sample]="dataSource === 'sample'">
+                  @if (dataSource === 'live') {
+                    {{ 'CURRENCY_CONVERTER.SOURCE_LIVE' | translate:{ date: ratesDate() } }}
+                  } @else {
+                    {{ 'CURRENCY_CONVERTER.SOURCE_SAMPLE' | translate }}
+                  }
+                </small>
+              }
             </article>
             <article [class.stale]="stale()">
               <span>{{ 'CURRENCY_CONVERTER.STATE' | translate }}</span>
