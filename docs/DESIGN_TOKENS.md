@@ -2,9 +2,22 @@
 
 The application uses CSS custom properties in `src/styles.scss` as the source of truth for visual decisions.
 
+## Brand
+
+The identity is a 2x2 grid of tiles (`app-brand-mark`): three tiles for the apps and one amber dot for the one you open.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--brand-ink` | `#0F172A` | Text, sidebar, dark surfaces |
+| `--brand-indigo` | `#6366F1` | Primary accent, links, active states |
+| `--brand-amber` | `#F59E0B` | Highlight, used sparingly |
+| `--brand-slate` | `#E2E8F0` | Borders, muted tiles |
+| `--brand-paper` | `#F8FAFC` | Light background |
+
 ## Typography
 
-- Font family: `Inter, Segoe UI, Roboto, Arial, sans-serif`
+- Headings: `--app-font-display` (Space Grotesk)
+- Body: Inter, with system fallbacks
 - Scale:
   - `--app-font-size-xs`: labels, metadata, badges
   - `--app-font-size-sm`: eyebrow text and secondary labels
@@ -29,7 +42,7 @@ The application uses CSS custom properties in `src/styles.scss` as the source of
 
 ## Color
 
-Each theme defines the same semantic variables:
+Two themes, light (`:root`) and dark (`[data-theme='dark']`), define the same semantic variables:
 
 - `--app-bg`
 - `--app-surface`

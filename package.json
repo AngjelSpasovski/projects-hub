@@ -6,10 +6,10 @@
     "start": "ng serve",
     "build": "ng build",
     "build:pages": "ng build --base-href /projects-hub/ && node scripts/prepare-pages.mjs",
-    "covers": "node scripts/generate-project-covers.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/capture-screenshots.mjs"
   },
   "private": true,
   "dependencies": {
@@ -44,5 +44,6 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.9.0"
-  }
+  },
+  "license": "MIT"
 }

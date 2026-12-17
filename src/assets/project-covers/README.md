@@ -8,4 +8,4 @@ Catalog covers use a consistent illustrated system:
 - Palette: charcoal, white, pale blue-gray, cobalt, plus one or two project-specific accents.
 - Avoid text, logos, watermarks, browser chrome, UI screenshots, and decorative card frames inside the image.
 
-Live application screenshots belong in `src/assets/project-screenshots/` and may be used by project READMEs or a future gallery. Running `npm run covers` refreshes those screenshots and must not overwrite illustrated catalog covers.
+Screenshots of the running app live in `docs/screenshots/` (refresh them with `npm run screenshots`) and are never used as catalog covers.

@@ -547,7 +547,7 @@
         "TITLE": "Одржување и придонес",
         "TOPICS": {
           "ALIGNMENT": {
-            "BODY": "Ажурирај ги соодветниот project README, task checklist, root README, roadmap, преводите и registry датумите секогаш кога се менува release состојбата.",
+            "BODY": "Ажурирај ги README на проектот, главното README, преводите и датумите во registry секогаш кога ќе се смени проект.",
             "TITLE": "Усогласување на документацијата"
           },
           "CHANGES": {

@@ -25,7 +25,7 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
     ],
     codeRefs: [
       { path: 'README.md', kind: 'documentation' },
-      { path: 'PROJECT_ANALYSIS_AND_ROADMAP.md', kind: 'documentation' },
+      { path: 'src/app/features/welcome', kind: 'source' },
       { path: 'src/app/app.routes.ts', kind: 'source' }
     ]
   },
@@ -109,8 +109,8 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
     ],
     codeRefs: [
       { path: 'src/app/features/projects/project-registry.ts', kind: 'source' },
-      { path: 'docs/tasks/DEFINITION_OF_DONE.md', kind: 'documentation' },
-      { path: 'docs/MINI_PROJECT_TEMPLATE.md', kind: 'documentation' }
+      { path: 'docs/ADDING_A_PROJECT.md', kind: 'documentation' },
+      { path: 'src/app/shared/ui/project-tabs', kind: 'source' }
     ]
   },
   {
@@ -137,8 +137,8 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
     ],
     codeRefs: [
       { path: 'src/app/features/projects/project-registry.ts', kind: 'source' },
-      { path: 'docs/tasks/DOCUMENTATION_HUB.md', kind: 'documentation' },
-      { path: 'docs/tasks/NEW_PROJECTS_BACKLOG.md', kind: 'documentation' }
+      { path: 'src/app/features/documentation/project-documentation.data.ts', kind: 'source' },
+      { path: 'src/app/features/documentation/status-matrix', kind: 'source' }
     ]
   },
   {
@@ -164,9 +164,9 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
       }
     ],
     codeRefs: [
-      { path: 'TASKS.md', kind: 'documentation' },
-      { path: 'docs/tasks/README.md', kind: 'documentation' },
-      { path: 'docs/tasks/DEFINITION_OF_DONE.md', kind: 'documentation' }
+      { path: 'README.md', kind: 'documentation' },
+      { path: 'docs/ADDING_A_PROJECT.md', kind: 'documentation' },
+      { path: 'docs/DESIGN_TOKENS.md', kind: 'documentation' }
     ]
   },
   {
@@ -192,8 +192,8 @@ export const DOCUMENTATION_SECTIONS: readonly DocumentationSection[] = [
       }
     ],
     codeRefs: [
-      { path: 'PROJECT_ANALYSIS_AND_ROADMAP.md', kind: 'documentation' },
-      { path: 'docs/tasks/NEW_PROJECTS_BACKLOG.md', kind: 'documentation' },
+      { path: 'README.md', kind: 'documentation' },
+      { path: 'src/app/core/api', kind: 'source' },
       { path: '.github/workflows/deploy-pages.yml', kind: 'source' }
     ]
   }

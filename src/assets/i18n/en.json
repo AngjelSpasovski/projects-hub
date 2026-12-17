@@ -547,7 +547,7 @@
         "TITLE": "Maintenance and contribution",
         "TOPICS": {
           "ALIGNMENT": {
-            "BODY": "Update the relevant project README, task checklist, root README, roadmap, translations, and registry dates whenever the release state changes.",
+            "BODY": "Update the project README, the root README, the translations and the registry dates whenever a project changes.",
             "TITLE": "Documentation alignment"
           },
           "CHANGES": {
