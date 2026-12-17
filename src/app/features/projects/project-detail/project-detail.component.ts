@@ -1,11 +1,13 @@
 import { NgComponentOutlet } from '@angular/common';
 import { Component, DestroyRef, ElementRef, Type, ViewChild, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { of, switchMap } from 'rxjs';
 
+import { formatPageTitle } from '../../../core/services/app-title.strategy';
 import { PROJECTS } from '../project-registry';
-
 
 @Component({
   selector: 'app-project-detail',
@@ -35,6 +37,16 @@ export class ProjectDetailComponent {
       this.projectId.set(projectId);
       void this.loadProjectComponent(projectId);
     });
+
+    // Keep the browser tab title in sync with the project and the active language.
+    const title = inject(Title);
+    const translate = inject(TranslateService);
+    toObservable(this.project)
+      .pipe(
+        switchMap((project) => (project ? translate.stream(project.titleKey) : of(null))),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((projectTitle: string | null) => title.setTitle(formatPageTitle(projectTitle)));
   }
 
   focusLivePreview(): void {

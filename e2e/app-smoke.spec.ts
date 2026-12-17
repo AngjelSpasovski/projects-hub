@@ -1230,3 +1230,15 @@ test('Weather and Currency Converter show live API data when the services respon
   await page.getByRole('combobox', { name: /^To/ }).selectOption('USD');
   await expect(page.locator('.conversion-result > strong')).toHaveText('$12.00');
 });
+
+test('browser tab titles follow the page and the language', async ({ page }) => {
+  await page.goto('/admin/dashboard');
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(page).toHaveTitle('All projects · Projects Hub');
+
+  await page.goto('/admin/projects/expense-tracker');
+  await expect(page).toHaveTitle('Expense Tracker · Projects Hub');
+
+  await page.getByRole('button', { name: 'MK', exact: true }).click();
+  await expect(page).toHaveTitle('Следење трошоци · Projects Hub');
+});

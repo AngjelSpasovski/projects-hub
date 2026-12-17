@@ -32,11 +32,13 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
+        title: 'All projects',
         loadComponent: () =>
           import('./features/dashboard/dashboard.component').then((component) => component.DashboardComponent)
       },
       {
         path: 'documentation',
+        title: 'Documentation',
         loadComponent: () =>
           import('./features/documentation/documentation.component').then(
             (component) => component.DocumentationComponent

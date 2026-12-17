@@ -96,6 +96,8 @@ npm start            # http://localhost:4200
 
 Every push to `master` runs [`deploy-pages.yml`](.github/workflows/deploy-pages.yml): install, unit tests, Playwright e2e tests, then the GitHub Pages build and deploy. A failing test stops the deploy.
 
+GitHub Pages has no server-side routing, so [`scripts/prepare-pages.mjs`](scripts/prepare-pages.mjs) writes an `index.html` for every route (dashboard, documentation and each project) with its own title, description and Open Graph tags. Shared links therefore return HTTP 200 and show a proper preview. The script also writes `sitemap.xml`, `robots.txt` and the `404.html` fallback.
+
 ## Documentation
 
 - [Adding a project](docs/ADDING_A_PROJECT.md)
