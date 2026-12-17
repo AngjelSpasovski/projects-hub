@@ -50,4 +50,13 @@ describe('PROJECTS registry', () => {
     expect(featured.length).toBeLessThanOrEqual(4);
     featured.forEach((project) => expect(project.status).toBe('ready'));
   });
+
+  it('should lazy load a live component for every project', async () => {
+    const components = await Promise.all(PROJECTS.map((project) => project.loadComponent()));
+
+    components.forEach((component, index) => {
+      expect(typeof component).withContext(PROJECTS[index].id).toBe('function');
+    });
+    expect(new Set(components).size).toBe(PROJECTS.length);
+  });
 });

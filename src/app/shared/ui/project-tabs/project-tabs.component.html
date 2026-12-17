@@ -1,0 +1,26 @@
+<div class="project-tabs">
+  <div class="tab-list" role="tablist" [attr.aria-label]="label() | translate">
+    @for (tab of tabs(); track tab.id; let index = $index) {
+      <button
+        type="button"
+        role="tab"
+        class="tab"
+        [attr.data-tab]="tab.id"
+        [attr.id]="'tab-' + tab.id"
+        [attr.aria-controls]="'panel-' + tab.id"
+        [attr.aria-selected]="activeTab().id === tab.id"
+        [attr.tabindex]="activeTab().id === tab.id ? 0 : -1"
+        [class.active]="activeTab().id === tab.id"
+        (click)="select(tab)"
+        (keydown)="focusSibling($event, index)"
+      >
+        <i [class]="'pi ' + tab.icon" aria-hidden="true"></i>
+        <span>{{ tab.labelKey | translate }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="tab-panel" role="tabpanel" [attr.id]="'panel-' + activeTab().id" [attr.aria-labelledby]="'tab-' + activeTab().id">
+    <ng-container *ngComponentOutlet="activeTab().component" />
+  </div>
+</div>

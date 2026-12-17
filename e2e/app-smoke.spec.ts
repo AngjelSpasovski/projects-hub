@@ -12,7 +12,7 @@ test('dashboard catalog supports view switching and project navigation', async (
   await page.getByRole('button', { name: 'EN' }).click();
 
   await expect(page.getByText('A collection of interactive apps built with Angular and TypeScript: games, productivity tools, API dashboards and CRUD workflows.')).toBeVisible();
-  await expect(page.getByText('28 project(s)')).toBeVisible();
+  await expect(page.getByText('21 project(s)')).toBeVisible();
 
   await page.getByRole('button', { name: /Detailed/ }).click();
   await expect(page.getByText('Difficulty').first()).toBeVisible();
@@ -28,14 +28,14 @@ test('dashboard catalog supports view switching and project navigation', async (
   await expect(page.locator('.project-workspace .project-live .surface-panel')).toHaveCount(0);
 
   await page.getByRole('link', { name: /Dashboard/ }).click();
-  await expect(page.getByText('28 project(s)')).toBeVisible();
+  await expect(page.getByText('21 project(s)')).toBeVisible();
 });
 
 test('theme switcher applies every theme without layout overflow', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 820 });
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await expect(page.getByText('28 project(s)')).toBeVisible();
+  await expect(page.getByText('21 project(s)')).toBeVisible();
 
   const themes = [
     { label: 'Light', value: 'light' },
@@ -84,7 +84,7 @@ test('language switch renders Macedonian catalog labels', async ({ page }) => {
   await page.getByRole('button', { name: 'MK' }).click();
 
   await expect(page.getByRole('button', { name: /Детално/ })).toBeVisible();
-  await expect(page.getByText('28 проект(и)')).toBeVisible();
+  await expect(page.getByText('21 проект(и)')).toBeVisible();
   await expect(page.getByText('Калкулатор').first()).toBeVisible();
 });
 
@@ -169,7 +169,7 @@ test('admin shell keeps chrome fixed while dashboard catalog scrolls', async ({ 
   await page.setViewportSize({ width: 1280, height: 560 });
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await expect(page.getByText('28 project(s)')).toBeVisible();
+  await expect(page.getByText('21 project(s)')).toBeVisible();
 
   const header = page.locator('.app-header');
   const sidebar = page.locator('.app-sidebar');
@@ -203,7 +203,7 @@ test('dashboard keeps the catalog scroll position at the catalog bottom', async 
   await page.setViewportSize({ width: 1280, height: 560 });
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await expect(page.getByText('28 project(s)')).toBeVisible();
+  await expect(page.getByText('21 project(s)')).toBeVisible();
 
   const catalog = page.locator('.project-catalog');
 
@@ -224,34 +224,27 @@ test('desktop catalog and project workspaces fit without nested scrollbars', asy
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await expect(page.getByText('28 project(s)')).toBeVisible();
+  await expect(page.getByText('21 project(s)')).toBeVisible();
 
   const routes = [
     'tic-tac-toe',
     'calculator',
     'hang-man',
     'weather',
-    'music-event',
     'javascript-quiz',
-    'todo-list',
+    'lists-and-notes',
     'expense-tracker',
     'movie-search',
     'rest-countries',
     'currency-converter',
     'quotes-api',
-    'sticky-notes',
-    'grocery-list',
     'project-planner',
-    'odd-even',
     'dev-logger',
     'recipe-book',
     'flashcards',
-    'timer',
-    'digital-clock',
-    'tip-calculator',
+    'time-tools',
     'memory-game',
     'math-4-kids',
-    'music-player',
     'photo-book',
     'client-panel',
     'chat-app'
@@ -306,7 +299,7 @@ test('project detail remains responsive on compact desktop and mobile viewports'
 test('mini project refinements keep core interactions stable', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('projects-hub-language', 'en'));
   await page.goto('/admin/dashboard');
-  await expect(page.getByText('28 project(s)')).toBeVisible();
+  await expect(page.getByText('21 project(s)')).toBeVisible();
 
   await page.goto('/admin/projects/calculator');
   await page.getByRole('button', { name: '9', exact: true }).click();
@@ -322,13 +315,6 @@ test('mini project refinements keep core interactions stable', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'Weather data unavailable' })).toBeVisible();
   await page.getByRole('button', { name: 'Retry' }).click();
   await expect(page.getByText('Weather data unavailable')).toBeHidden();
-
-  await page.goto('/admin/projects/music-event');
-  await page.getByRole('button', { name: 'Details' }).first().click();
-  await expect(page.getByRole('dialog', { name: 'Jazz Night' })).toBeVisible();
-  await expect(page.locator('.p-dialog-mask')).toHaveCSS('backdrop-filter', /blur/);
-  await page.getByRole('button', { name: 'Close' }).click();
-  await expect(page.getByRole('dialog', { name: 'Jazz Night' })).toBeHidden();
 
   await page.goto('/admin/projects/hang-man');
   await page.getByRole('button', { name: 'A', exact: true }).click();
@@ -377,9 +363,9 @@ test('JavaScript Quiz completes a randomized workflow and answer review', async 
 test('To-Do List supports task CRUD, filters, and persistence', async ({ page }) => {
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await page.getByRole('link', { name: 'To-Do List', exact: true }).click();
+  await page.goto('/admin/projects/lists-and-notes');
 
-  await expect(page.getByRole('heading', { name: 'To-Do List', exact: true })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Tasks' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('.project-live')).toBeVisible();
 
   await page.getByPlaceholder('Example: publish project update').fill('Prepare LinkedIn post');
@@ -456,23 +442,23 @@ test('Documentation is a top-level searchable guide with a compatible legacy red
   await expect(page.getByRole('heading', { name: 'Verification workflow', exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: /Project documentation/ }).click();
-  await expect(page.getByText('28 / 28')).toBeVisible();
+  await expect(page.getByText('21 / 21')).toBeVisible();
   await page.locator('.project-doc-trigger').filter({ hasText: 'Chat App' }).click();
   await expect(page.getByRole('heading', { name: 'Chat App', exact: true })).toBeVisible();
   await expect(page.getByText('This is a static-safe local demo without authentication')).toBeVisible();
 
   await page.getByRole('button', { name: /Project status matrix/ }).click();
-  await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(28);
+  await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(21);
   await page.getByPlaceholder('Search project, category, runtime, or notes').fill('chat');
   await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(1);
   await expect(page.locator('.status-matrix-table')).toContainText('Chat App');
   await page.getByLabel('Project search').fill('');
   await page.getByLabel('Category').selectOption('CATEGORIES.GAMES');
-  await expect(page.locator('.status-matrix-table tbody tr')).not.toHaveCount(28);
+  await expect(page.locator('.status-matrix-table tbody tr')).not.toHaveCount(21);
   await page.getByLabel('Status', { exact: true }).selectOption('planned');
   await expect(page.getByText('No projects match the current filters')).toBeVisible();
   await page.getByRole('button', { name: 'Reset filters', exact: true }).click();
-  await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(28);
+  await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(21);
 
   for (const theme of [
     { label: 'Light', value: 'light' },
@@ -515,7 +501,7 @@ test('Documentation stays readable without horizontal overflow on mobile', async
   await expect(page.getByRole('heading', { name: 'Documentation', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /Project status matrix/ })).toBeVisible();
   await page.getByRole('button', { name: /Project status matrix/ }).click();
-  await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(28);
+  await expect(page.locator('.status-matrix-table tbody tr')).toHaveCount(21);
 
   const overflow = await page.evaluate(() => ({
     page: document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -567,28 +553,6 @@ test('Project Planner supports creation, selection, and lane movement', async ({
   await page.locator('#planner-title').fill('');
   await page.getByRole('button', { name: 'Add project' }).click();
   await expect(page.getByText('Project title is required.')).toBeVisible();
-});
-
-test('Odd Even supports manual generation and reset', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('projects-hub-language', 'en'));
-  await page.goto('/admin/projects/odd-even');
-
-  await expect(page.getByRole('heading', { name: 'Odd/Even Counter', exact: true })).toBeVisible();
-  await expect(page.getByText('No odd numbers yet.')).toBeVisible();
-  await expect(page.getByText('No even numbers yet.')).toBeVisible();
-
-  await page.getByRole('button', { name: 'Step' }).click();
-  await page.getByRole('button', { name: 'Step' }).click();
-  await page.getByRole('button', { name: 'Step' }).click();
-
-  await expect(page.getByText('Odd - 1')).toBeVisible();
-  await expect(page.getByText('Even - 2')).toBeVisible();
-  await expect(page.getByText('Odd - 3')).toBeVisible();
-  await expect(page.locator('.stats-grid article').first().locator('strong')).toHaveText('3');
-
-  await page.getByRole('button', { name: 'Reset' }).click();
-  await expect(page.getByText('No odd numbers yet.')).toBeVisible();
-  await expect(page.getByText('No even numbers yet.')).toBeVisible();
 });
 
 test('Dev Logger supports validated CRUD and filtering', async ({ page }) => {
@@ -732,9 +696,9 @@ test('Quotes API supports typewriter quotes, favorites, and retry state', async 
 test('Sticky Notes supports create, search, pin, edit, delete, and persistence', async ({ page }) => {
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await page.getByRole('link', { name: 'Sticky Notes', exact: true }).click();
+  await page.goto('/admin/projects/sticky-notes');
 
-  await expect(page.getByRole('heading', { name: 'Sticky Notes', exact: true })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Notes' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('.note-card')).toHaveCount(3);
 
   await page.getByPlaceholder('Example: portfolio idea').fill('Portfolio checklist');
@@ -765,9 +729,9 @@ test('Sticky Notes supports create, search, pin, edit, delete, and persistence',
 test('Grocery List supports quantities, categories, filters, and persistence', async ({ page }) => {
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await page.getByRole('link', { name: 'Grocery List', exact: true }).click();
+  await page.goto('/admin/projects/lists-and-notes?tab=groceries');
 
-  await expect(page.getByRole('heading', { name: 'Grocery List', exact: true })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Groceries' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('.grocery-item')).toHaveCount(3);
 
   await page.getByPlaceholder('Example: coffee beans').fill('Almond milk');
@@ -849,9 +813,9 @@ test('Flashcards supports reveal, deck creation, review, and persistence', async
 test('Timer supports custom countdown, pause, resume, completion, and persistence', async ({ page }) => {
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await page.getByRole('link', { name: 'Timer', exact: true }).click();
+  await page.goto('/admin/projects/time-tools');
 
-  await expect(page.getByRole('heading', { name: 'Timer', exact: true })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Timer' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('heading', { name: 'Focus timer' })).toBeVisible();
 
   await page.getByLabel('Minutes').fill('0');
@@ -879,9 +843,9 @@ test('Timer supports custom countdown, pause, resume, completion, and persistenc
 test('Digital Clock supports timezone, 12-hour mode, refresh, and persistence', async ({ page }) => {
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await page.getByRole('link', { name: 'Digital Clock', exact: true }).click();
+  await page.goto('/admin/projects/digital-clock');
 
-  await expect(page.getByRole('heading', { name: 'Digital Clock', exact: true })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'World clock' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('heading', { name: 'Current time' })).toBeVisible();
   await expect(page.locator('output')).toHaveText(/\d{2}:\d{2}:\d{2}/);
 
@@ -896,31 +860,6 @@ test('Digital Clock supports timezone, 12-hour mode, refresh, and persistence', 
     '"timezone":"Asia/Tokyo"'
   );
   await expect.poll(async () => page.evaluate(() => localStorage.getItem('projects-hub-digital-clock'))).toContain('"mode":"12"');
-});
-
-test('Tip Calculator supports split totals, validation, presets, and reset', async ({ page }) => {
-  await page.goto('/admin/dashboard');
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await page.getByRole('link', { name: 'Tip Calculator', exact: true }).click();
-
-  await expect(page.getByRole('heading', { name: 'Tip Calculator', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Payment split' })).toBeVisible();
-  await expect(page.locator('output')).toHaveText('$49.86');
-
-  await page.getByPlaceholder('Example: 84.50').fill('120');
-  await page.getByRole('button', { name: /20%/ }).click();
-  await page.getByPlaceholder('Example: 2').fill('3');
-
-  await expect(page.locator('output')).toHaveText('$48.00');
-  await expect(page.getByText('Tip total').locator('..').getByText('$24.00')).toBeVisible();
-  await expect(page.getByText('Tip / person').locator('..').getByText('$8.00')).toBeVisible();
-
-  await page.getByPlaceholder('Example: 84.50').fill('0');
-  await expect(page.getByText('Enter a bill amount greater than zero.')).toBeVisible();
-  await expect(page.locator('output')).toHaveText('$0.00');
-
-  await page.getByRole('button', { name: 'Reset' }).click();
-  await expect(page.locator('output')).toHaveText('$49.86');
 });
 
 test('Memory Game supports difficulty, matching, completion, and reset', async ({ page }) => {
@@ -1001,35 +940,6 @@ test('Math 4 Kids supports operations, scoring, feedback, and restart', async ({
   await page.getByRole('button', { name: 'Restart' }).click();
   await expect(page.getByText('Round 1')).toBeVisible();
   await expect(page.getByText('0 / 0')).toBeVisible();
-});
-
-test('Music Player supports playlist search, playback state, favorites, and external link', async ({ page }) => {
-  await page.goto('/admin/dashboard');
-  await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await page.getByRole('link', { name: 'Music Player', exact: true }).click();
-
-  await expect(page.getByRole('heading', { name: 'Music Player', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Current track' })).toBeVisible();
-  await expect(page.locator('.now-playing')).toContainText('Midnight Focus');
-  await expect(page.getByText('Paused')).toBeVisible();
-
-  await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.getByText('Playing')).toBeVisible();
-
-  await page.getByPlaceholder('Search title, artist, or mood').fill('coding');
-  await expect(page.getByText('Quiet Code')).toBeVisible();
-  await expect(page.getByText('Sunrise Drive')).toBeHidden();
-
-  await page.getByText('Quiet Code').click();
-  await expect(page.locator('.now-playing')).toContainText('Quiet Code');
-
-  await page.locator('.track-row.active .favorite-button').click();
-  await expect(page.getByText('1 favorite track(s) saved locally.')).toBeVisible();
-
-  await page.getByRole('button', { name: 'Clear search' }).click();
-  await expect(page.getByText('Sunrise Drive')).toBeVisible();
-
-  await expect(page.getByRole('link', { name: 'Open on YouTube' })).toHaveAttribute('target', '_blank');
 });
 
 test('Photo Book supports gallery filtering, view switching, slider, and keyboard navigation', async ({ page }) => {
@@ -1242,11 +1152,11 @@ test('intro screen leads into the catalog and project links open directly', asyn
   await page.goto('/');
   await expect(page).toHaveURL(/\/welcome$/);
   await expect(page.getByRole('heading', { name: 'Projects Hub', level: 1 })).toBeVisible();
-  await expect(page.getByText('28 interactive apps')).toBeVisible();
+  await expect(page.getByText('21 interactive apps')).toBeVisible();
 
   await page.getByRole('link', { name: /Explore the projects/ }).click();
   await expect(page).toHaveURL(/\/admin\/dashboard$/);
-  await expect(page.getByText('28 project(s)')).toBeVisible();
+  await expect(page.getByText('21 project(s)')).toBeVisible();
 
   await page.goto('/admin/projects/calculator');
   await expect(page.getByRole('heading', { name: 'Calculator', exact: true })).toBeVisible();

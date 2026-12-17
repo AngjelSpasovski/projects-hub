@@ -1,0 +1,69 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.project-tabs {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.tab-list {
+  background: var(--app-surface-muted);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.tab {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: calc(var(--app-radius-md) - 0.15rem);
+  color: var(--app-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 600;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--app-text);
+}
+
+.tab.active {
+  background: var(--app-surface);
+  border-color: color-mix(in srgb, var(--app-accent) 40%, var(--app-border));
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  color: var(--app-accent-strong);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.tab-panel {
+  min-height: 0;
+}
+
+.tab-panel ::ng-deep > * {
+  display: block;
+  height: 100%;
+}
+
+@media (max-width: 1120px) {
+  .tab-panel ::ng-deep > * {
+    height: auto;
+  }
+}

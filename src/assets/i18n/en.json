@@ -99,17 +99,18 @@
       "TITLE": "Weather App",
       "SUMMARY": "API-driven project shell for cards, filters, loading states, and error handling."
     },
-    "MUSIC_EVENT": {
-      "TITLE": "Music Event App",
-      "SUMMARY": "Event listing concept for modals, multi-select filters, and detailed list views."
-    },
     "JAVASCRIPT_QUIZ": {
       "TITLE": "JavaScript Quiz",
       "SUMMARY": "Randomized JavaScript challenge with a growing question bank, timer, score tracking, and answer review."
     },
-    "TODO_LIST": {
-      "TITLE": "To-Do List",
-      "SUMMARY": "Task manager with validation, edit and delete actions, filters, priority labels, and LocalStorage persistence."
+    "LISTS_AND_NOTES": {
+      "TITLE": "Lists & Notes",
+      "SUMMARY": "Tasks, sticky notes and a grocery list in one tabbed workspace, with validation, filters, pinning and LocalStorage persistence.",
+      "TABS": {
+        "TASKS": "Tasks",
+        "NOTES": "Notes",
+        "GROCERIES": "Groceries"
+      }
     },
     "EXPENSE_TRACKER": {
       "TITLE": "Expense Tracker",
@@ -131,21 +132,9 @@
       "TITLE": "Quotes API",
       "SUMMARY": "Quotes API style reader with random quote loading, favorites, retry states, and typewriter animation."
     },
-    "STICKY_NOTES": {
-      "TITLE": "Sticky Notes",
-      "SUMMARY": "Sticky note board with create, edit, color, pin, delete, search, and LocalStorage persistence."
-    },
-    "GROCERY_LIST": {
-      "TITLE": "Grocery List",
-      "SUMMARY": "Grocery planner with quantities, categories, purchased state, filters, and LocalStorage persistence."
-    },
     "PROJECT_PLANNER": {
       "TITLE": "Project Planner",
       "SUMMARY": "Legacy JavaScript planner migration with active and finished lanes, project movement, and contextual details."
-    },
-    "ODD_EVEN": {
-      "TITLE": "Odd/Even Counter",
-      "SUMMARY": "Legacy Angular binding exercise rebuilt with timed number generation, odd/even lanes, and signal state."
     },
     "DEV_LOGGER": {
       "TITLE": "Dev Logger",
@@ -159,17 +148,13 @@
       "TITLE": "Flashcards",
       "SUMMARY": "Study deck manager with reveal, correct/incorrect review, editing, shuffle, and LocalStorage persistence."
     },
-    "TIMER": {
-      "TITLE": "Timer",
-      "SUMMARY": "Countdown timer with presets, custom duration, pause and resume controls, completion state, and persisted selection."
-    },
-    "DIGITAL_CLOCK": {
-      "TITLE": "Digital Clock",
-      "SUMMARY": "Live clock with date display, 12/24-hour mode, timezone selection, and persisted settings."
-    },
-    "TIP_CALCULATOR": {
-      "TITLE": "Tip Calculator",
-      "SUMMARY": "Split-bill calculator with tip presets, custom percentage, people count validation, and per-person totals."
+    "TIME_TOOLS": {
+      "TITLE": "Time Tools",
+      "SUMMARY": "Countdown timer with presets, pause and resume, plus a world clock with time zones and a 12/24-hour mode.",
+      "TABS": {
+        "TIMER": "Timer",
+        "CLOCK": "World clock"
+      }
     },
     "MEMORY_GAME": {
       "TITLE": "Memory Game",
@@ -178,10 +163,6 @@
     "MATH_4_KIDS": {
       "TITLE": "Math 4 Kids",
       "SUMMARY": "Arithmetic practice game with operation and difficulty selection, score, streak, timer, feedback, and restart."
-    },
-    "MUSIC_PLAYER": {
-      "TITLE": "Music Player",
-      "SUMMARY": "Media-style playlist UI with current track, search, favorites, playback state, and safe YouTube links."
     },
     "PHOTO_BOOK": {
       "TITLE": "Photo Book",
@@ -242,41 +223,6 @@
       }
     },
     "TITLE": "Project Planner"
-  },
-  "ODD_EVEN": {
-    "ACTIONS": {
-      "PAUSE": "Pause",
-      "RESET": "Reset",
-      "START": "Start",
-      "STEP": "Step"
-    },
-    "CONTROL": {
-      "EYEBROW": "Timer control",
-      "TITLE": "Generate numbers"
-    },
-    "CURRENT": "Current number",
-    "DESCRIPTION": "Start the timer to generate a number every second, or step manually to inspect the odd and even streams.",
-    "EMPTY": {
-      "EVEN": "No even numbers yet.",
-      "ODD": "No odd numbers yet."
-    },
-    "EVEN_VALUE": "Even - {{number}}",
-    "FEATURES": {
-      "LANES": "Generated values are split into odd and even lanes.",
-      "SIGNALS": "Counts, current value, and lane content are derived from signal state.",
-      "TIMER": "The original interval demo is preserved with start, pause, step, and reset controls."
-    },
-    "LANES": {
-      "EVEN": "Even numbers",
-      "ODD": "Odd numbers"
-    },
-    "ODD_VALUE": "Odd - {{number}}",
-    "STATS": {
-      "EVEN": "Even",
-      "ODD": "Odd",
-      "TOTAL": "Total"
-    },
-    "TITLE": "Odd/Even Counter"
   },
   "DEV_LOGGER": {
     "ACTIONS": {
@@ -421,9 +367,6 @@
         "REVIEW": "Score summary and answer review with translated explanations.",
         "TIMER": "Per-round timer, progress tracking, and restart behavior."
       },
-      "MUSIC_PLAYER": {
-        "SAFE_LINKS": "Current-track actions use safe YouTube links rather than embedded or licensed audio."
-      },
       "PHOTO_BOOK": {
         "AUTOPLAY": "Start and stop slideshow controls advance the selected local Macedonia photo set."
       },
@@ -486,7 +429,7 @@
       "OVERVIEW": {
         "ITEMS": {
           "PURPOSE": "Projects Hub keeps independent frontend projects in one consistent Angular portfolio workspace.",
-          "SCOPE": "The current static release contains 28 ready mini projects without backend dependencies.",
+          "SCOPE": "The current static release contains 21 ready mini projects without backend dependencies.",
           "STATUS": "Future work focuses on documentation, stability, accessibility, visual polish, and targeted fixes."
         },
         "TOPICS": {
@@ -499,7 +442,7 @@
             "TITLE": "Application purpose"
           },
           "SCOPE": {
-            "BODY": "The current release contains 28 ready frontend mini projects. Backend services are deliberately deferred, while LocalStorage and API-style demo states keep the deployed application safe and usable.",
+            "BODY": "The current release contains 21 ready frontend mini projects. Backend services are deliberately deferred, while LocalStorage and API-style demo states keep the deployed application safe and usable.",
             "TITLE": "Current release scope"
           }
         },
@@ -514,7 +457,7 @@
         },
         "TOPICS": {
           "CATALOG": {
-            "BODY": "Use search, category and tag filters, sorting, and the Big, List, or Detailed view modes to narrow the 28-project catalog.",
+            "BODY": "Use search, category and tag filters, sorting, and the Big, List, or Detailed view modes to narrow the 21-project catalog.",
             "TITLE": "Browse the catalog"
           },
           "PREFERENCES": {
@@ -577,13 +520,13 @@
       },
       "STATUS_MATRIX": {
         "ITEMS": {
-          "COUNT": "The catalog currently contains 28 completed mini projects.",
+          "COUNT": "The catalog currently contains 21 completed mini projects.",
           "FIELDS": "The matrix tracks category, difficulty, storage/API style, tests, status, and notes.",
           "NEXT": "The responsive searchable matrix derives its rows from registry-aligned documentation data."
         },
         "TOPICS": {
           "CURRENT": {
-            "BODY": "All 28 catalog projects are currently ready. Documentation remains a platform feature and is not included in that count.",
+            "BODY": "All 21 catalog projects are currently ready. Documentation remains a platform feature and is not included in that count.",
             "TITLE": "Current project state"
           },
           "FIELDS": {
@@ -629,7 +572,7 @@
             "TITLE": "Deferred work"
           },
           "STATE": {
-            "BODY": "The static portfolio release contains 28 ready mini projects and a completed first-class Documentation Hub. Ongoing work is limited to stabilization and targeted improvements.",
+            "BODY": "The static portfolio release contains 21 ready mini projects and a completed first-class Documentation Hub. Ongoing work is limited to stabilization and targeted improvements.",
             "TITLE": "Current release state"
           }
         }
@@ -860,34 +803,6 @@
     "VISIBILITY": "Visibility",
     "WARMEST": "Warmest city",
     "WIND": "Wind"
-  },
-  "MUSIC_EVENT": {
-    "CATEGORIES": {
-      "ALL": "All categories",
-      "CONCERT": "Concert",
-      "FESTIVAL": "Festival",
-      "WORKSHOP": "Workshop"
-    },
-    "CATEGORY": "Category",
-    "CLOSE": "Close",
-    "DATE": "Date",
-    "DESCRIPTION": "A compact event catalog with PrimeNG tag filters, detailed list rows, summaries, and modal event details.",
-    "DETAILS": "Details",
-    "EMPTY_TEXT": "Change the category or selected tags to show events again.",
-    "EMPTY_TITLE": "No events match these filters",
-    "FEATURES": {
-      "EMPTY": "The list includes an empty state and reset path for narrow filter results.",
-      "FILTERS": "Category and tag filters update the event list and summary metrics.",
-      "MODAL": "Each event opens in a PrimeNG dialog with the key details."
-    },
-    "PRICE": "Price",
-    "RESULTS": "Events",
-    "SEATS_LEFT": "Seats left",
-    "SEATS_LEFT_VALUE": "{{count}} seats left",
-    "TAGS": "Tags",
-    "TAGS_PLACEHOLDER": "Select event tags",
-    "TITLE": "Music Event Catalog",
-    "VENUE": "Venue"
   },
   "JAVASCRIPT_QUIZ": {
     "ARIA_LABEL": "Interactive JavaScript quiz",
@@ -1673,49 +1588,6 @@
       "UTC": "UTC"
     }
   },
-  "TIP_CALCULATOR": {
-    "TITLE": "Tip Calculator",
-    "DESCRIPTION": "A split-bill calculator with tip presets, custom percentage, people count validation, and clear per-person totals.",
-    "ACTIONS": {
-      "RESET": "Reset"
-    },
-    "FEATURES": {
-      "RESET": "Reset restores the demo values for another quick calculation.",
-      "SPLIT": "Per-person totals update immediately when the people count changes.",
-      "VALIDATION": "Validation keeps zero bill amounts and zero people counts from producing misleading totals."
-    },
-    "FORM": {
-      "BILL": "Bill amount",
-      "BILL_ERROR": "Enter a bill amount greater than zero.",
-      "BILL_PLACEHOLDER": "Example: 84.50",
-      "CUSTOM_TIP": "Custom tip %",
-      "EYEBROW": "Bill setup",
-      "PEOPLE": "People",
-      "PEOPLE_ERROR": "Use at least one person.",
-      "PEOPLE_PLACEHOLDER": "Example: 2",
-      "TIP_ERROR": "Tip percentage cannot be negative.",
-      "TIP_PLACEHOLDER": "Example: 18",
-      "TITLE": "Calculate split"
-    },
-    "PRESETS": {
-      "EIGHTEEN": "Great service",
-      "FIFTEEN": "Standard",
-      "TEN": "Light tip",
-      "TITLE": "Tip presets",
-      "TWENTY": "Generous"
-    },
-    "RESULTS": {
-      "BILL_PER_PERSON": "Bill / person",
-      "SPLIT_NOTE": "Split across {{people}} people",
-      "TIP_PER_PERSON": "Tip / person",
-      "TIP_TOTAL": "Tip total",
-      "TOTAL_PER_PERSON": "Total / person"
-    },
-    "STAGE": {
-      "EYEBROW": "Split summary",
-      "TITLE": "Payment split"
-    }
-  },
   "MEMORY_GAME": {
     "TITLE": "Memory Game",
     "DESCRIPTION": "A card matching game with shuffled pairs, difficulty levels, move tracking, elapsed time, and completion feedback.",
@@ -1820,44 +1692,6 @@
       "SCORE": "Score",
       "STREAK": "Streak",
       "TIME": "Time"
-    }
-  },
-  "MUSIC_PLAYER": {
-    "TITLE": "Music Player",
-    "DESCRIPTION": "A media-style playlist interface with safe external links, current track state, search, and favorites.",
-    "ACTIONS": {
-      "FAVORITE": "Toggle favorite",
-      "NEXT": "Next track",
-      "OPEN_YOUTUBE": "Open on YouTube",
-      "PAUSE": "Pause",
-      "PLAY": "Play",
-      "PREVIOUS": "Previous track"
-    },
-    "EXTERNAL": {
-      "EYEBROW": "External media",
-      "TEXT": "This demo keeps playback local to the UI and opens YouTube in a new tab."
-    },
-    "FEATURES": {
-      "FAVORITES": "{{count}} favorite track(s) saved locally.",
-      "PLAYLIST": "{{count}} curated demo tracks in the playlist."
-    },
-    "PLAYLIST": {
-      "EYEBROW": "Track browser",
-      "TITLE": "Playlist"
-    },
-    "SEARCH": {
-      "CLEAR": "Clear search",
-      "EMPTY": "No tracks match this search.",
-      "LABEL": "Search",
-      "PLACEHOLDER": "Search title, artist, or mood"
-    },
-    "STAGE": {
-      "EYEBROW": "Now playing",
-      "TITLE": "Current track"
-    },
-    "STATUS": {
-      "PAUSED": "Paused",
-      "PLAYING": "Playing"
     }
   },
   "PHOTO_BOOK": {

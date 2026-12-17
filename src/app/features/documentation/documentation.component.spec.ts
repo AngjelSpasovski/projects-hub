@@ -39,8 +39,8 @@ describe('DocumentationComponent', () => {
     expect(component.codeExamples.every((example) => example.code.length > 0)).toBeTrue();
   });
 
-  it('should keep documentation aligned with all 28 registry projects', () => {
-    expect(component.projectDocumentation.length).toBe(28);
+  it('should keep documentation aligned with all registry projects', () => {
+    expect(component.projectDocumentation.length).toBe(21);
     expect(component.projectDocumentation.map((entry) => entry.project.id)).toEqual(
       component.projectDocumentation.map((entry) => entry.documentation.projectId)
     );

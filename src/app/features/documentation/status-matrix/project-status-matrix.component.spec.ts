@@ -20,11 +20,11 @@ describe('ProjectStatusMatrixComponent', () => {
   });
 
   it('should derive all status rows from registry-aligned documentation', () => {
-    expect(component.rows.length).toBe(28);
+    expect(component.rows.length).toBe(21);
     expect(component.rows.every((entry) => entry.projectId === entry.project.id)).toBeTrue();
     expect(component.rows.every((entry) => entry.status === 'ready')).toBeTrue();
     expect(component.rows.every((entry) => entry.hasUnitTests && entry.hasE2eCoverage)).toBeTrue();
-    expect(component.localStorageCount).toBe(10);
+    expect(component.localStorageCount).toBe(6);
     expect(component.apiStyleCount).toBe(5);
   });
 
@@ -49,6 +49,6 @@ describe('ProjectStatusMatrixComponent', () => {
     expect(component.query()).toBe('');
     expect(component.category()).toBe('all');
     expect(component.status()).toBe('all');
-    expect(component.filteredRows().length).toBe(28);
+    expect(component.filteredRows().length).toBe(21);
   });
 });

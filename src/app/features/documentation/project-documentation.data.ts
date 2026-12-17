@@ -50,19 +50,15 @@ export const PROJECT_DOCUMENTATION: readonly ProjectDocumentation[] = [
     'WEATHER.FEATURES.LOADING',
     'WEATHER.FEATURES.ERRORS'
   ], { integration: 'api-style', limitationKey: simulatedApi, futureKey: liveApi }),
-  projectDocumentation('music-event', [
-    'MUSIC_EVENT.FEATURES.FILTERS',
-    'MUSIC_EVENT.FEATURES.MODAL',
-    'MUSIC_EVENT.FEATURES.EMPTY'
-  ]),
   projectDocumentation('javascript-quiz', [
     'DOCUMENTATION.PROJECT_FEATURES.JAVASCRIPT_QUIZ.QUESTIONS',
     'DOCUMENTATION.PROJECT_FEATURES.JAVASCRIPT_QUIZ.TIMER',
     'DOCUMENTATION.PROJECT_FEATURES.JAVASCRIPT_QUIZ.REVIEW'
   ], { futureKey: contentExpansion }),
-  projectDocumentation('todo-list', [
+  projectDocumentation('lists-and-notes', [
     'TODO_LIST.FEATURES.CRUD',
-    'TODO_LIST.FEATURES.FILTERS',
+    'STICKY_NOTES.FEATURES.PINNING',
+    'GROCERY_LIST.FEATURES.CATEGORIES',
     'TODO_LIST.FEATURES.STORAGE'
   ], { storage: 'local-storage', limitationKey: localBrowser }),
   projectDocumentation('expense-tracker', [
@@ -90,25 +86,10 @@ export const PROJECT_DOCUMENTATION: readonly ProjectDocumentation[] = [
     'QUOTES_API.FEATURES.FAVORITES',
     'QUOTES_API.FEATURES.TYPEWRITER'
   ], { storage: 'local-storage', integration: 'api-style', limitationKey: simulatedApi, futureKey: liveApi }),
-  projectDocumentation('sticky-notes', [
-    'STICKY_NOTES.FEATURES.COLORS',
-    'STICKY_NOTES.FEATURES.PINNING',
-    'STICKY_NOTES.FEATURES.STORAGE'
-  ], { storage: 'local-storage', limitationKey: localBrowser }),
-  projectDocumentation('grocery-list', [
-    'GROCERY_LIST.FEATURES.CATEGORIES',
-    'GROCERY_LIST.FEATURES.PURCHASED',
-    'GROCERY_LIST.FEATURES.STORAGE'
-  ], { storage: 'local-storage', limitationKey: localBrowser }),
   projectDocumentation('project-planner', [
     'DOCUMENTATION.PROJECT_FEATURES.PROJECT_PLANNER.LANES',
     'DOCUMENTATION.PROJECT_FEATURES.PROJECT_PLANNER.CREATION',
     'DOCUMENTATION.PROJECT_FEATURES.PROJECT_PLANNER.MOVEMENT'
-  ]),
-  projectDocumentation('odd-even', [
-    'ODD_EVEN.FEATURES.TIMER',
-    'ODD_EVEN.FEATURES.LANES',
-    'ODD_EVEN.FEATURES.SIGNALS'
   ]),
   projectDocumentation('dev-logger', [
     'DOCUMENTATION.PROJECT_FEATURES.DEV_LOGGER.CRUD',
@@ -125,21 +106,12 @@ export const PROJECT_DOCUMENTATION: readonly ProjectDocumentation[] = [
     'FLASHCARDS.FEATURES.REVIEW',
     'FLASHCARDS.FEATURES.STORAGE'
   ], { storage: 'local-storage', limitationKey: localBrowser, futureKey: contentExpansion }),
-  projectDocumentation('timer', [
+  projectDocumentation('time-tools', [
     'TIMER.FEATURES.PRESETS',
     'TIMER.FEATURES.COMPLETE',
+    'DIGITAL_CLOCK.FEATURES.TIMEZONE',
     'TIMER.FEATURES.STORAGE'
   ], { storage: 'local-storage', limitationKey: localBrowser }),
-  projectDocumentation('digital-clock', [
-    'DIGITAL_CLOCK.FEATURES.LIVE',
-    'DIGITAL_CLOCK.FEATURES.TIMEZONE',
-    'DIGITAL_CLOCK.FEATURES.STORAGE'
-  ], { storage: 'local-storage', limitationKey: localBrowser }),
-  projectDocumentation('tip-calculator', [
-    'TIP_CALCULATOR.FEATURES.SPLIT',
-    'TIP_CALCULATOR.FEATURES.VALIDATION',
-    'TIP_CALCULATOR.FEATURES.RESET'
-  ]),
   projectDocumentation('memory-game', [
     'MEMORY_GAME.FEATURES.MATCHING',
     'MEMORY_GAME.FEATURES.DIFFICULTY',
@@ -150,11 +122,6 @@ export const PROJECT_DOCUMENTATION: readonly ProjectDocumentation[] = [
     'MATH_4_KIDS.FEATURES.STREAK',
     'MATH_4_KIDS.FEATURES.TIMER'
   ], { futureKey: contentExpansion }),
-  projectDocumentation('music-player', [
-    'MUSIC_PLAYER.FEATURES.PLAYLIST',
-    'MUSIC_PLAYER.FEATURES.FAVORITES',
-    'DOCUMENTATION.PROJECT_FEATURES.MUSIC_PLAYER.SAFE_LINKS'
-  ], { storage: 'local-storage', integration: 'external-links', limitationKey: externalMedia }),
   projectDocumentation('photo-book', [
     'PHOTO_BOOK.FEATURES.GALLERY',
     'PHOTO_BOOK.FEATURES.KEYBOARD',
