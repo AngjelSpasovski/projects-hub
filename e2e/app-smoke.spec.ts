@@ -115,7 +115,7 @@ test('catalog keeps filtered cards compact and tag overlay above cards', async (
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
 
-  await page.getByPlaceholder('Search projects, tags, or categories').fill('keyboard events');
+  await page.getByPlaceholder('Search projects, tags, or categories').fill('full keyboard support');
   await expect(page.getByText('1 project(s)')).toBeVisible();
 
   const cardBox = await page.locator('.project-card').first().boundingBox();
@@ -150,12 +150,15 @@ test('catalog summaries use show more dialog only for long card text', async ({ 
   await page.goto('/admin/dashboard');
   await page.getByRole('button', { name: 'EN', exact: true }).click();
 
-  await expect(page.getByRole('button', { name: 'Show more' }).first()).toBeVisible();
-  await page.getByRole('button', { name: 'Show more' }).first().click();
+  const longCard = page.locator('.project-card').filter({ has: page.getByRole('button', { name: 'Show more' }) }).first();
+  const showMore = longCard.getByRole('button', { name: 'Show more' });
+  await expect(showMore).toBeVisible();
+  const cardTitle = await longCard.locator('h3').innerText();
+  await showMore.click();
 
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('Live weather for five Macedonian cities');
+  await expect(dialog).toContainText(cardTitle);
 
   const dialogBody = page.locator('.summary-dialog-content');
   await expect(dialogBody).toBeVisible();

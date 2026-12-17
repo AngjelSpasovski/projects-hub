@@ -85,15 +85,15 @@
   "PROJECTS": {
     "TIC_TAC_TOE": {
       "TITLE": "Tic Tac Toe",
-      "SUMMARY": "Classic grid game prepared as the first Angular migration target."
+      "SUMMARY": "Two-player game with win and draw detection for rows, columns and diagonals, plus instant reset."
     },
     "CALCULATOR": {
       "TITLE": "Calculator",
-      "SUMMARY": "Utility app for forms, keyboard events, validation, and clean component state."
+      "SUMMARY": "Calculator with full keyboard support, percent and sign keys, decimals and a clear division-by-zero error."
     },
     "HANG_MAN": {
       "TITLE": "Hang Man",
-      "SUMMARY": "Word game candidate for animations, reactive state, and multilingual labels."
+      "SUMMARY": "Word-guessing game played on screen or from the keyboard, with game state derived from signals."
     },
     "WEATHER": {
       "TITLE": "Weather App",
@@ -101,7 +101,7 @@
     },
     "JAVASCRIPT_QUIZ": {
       "TITLE": "JavaScript Quiz",
-      "SUMMARY": "Randomized JavaScript challenge with a growing question bank, timer, score tracking, and answer review."
+      "SUMMARY": "Timed JavaScript quiz with randomized questions, scoring and a full answer review."
     },
     "LISTS_AND_NOTES": {
       "TITLE": "Lists & Notes",
@@ -114,15 +114,15 @@
     },
     "EXPENSE_TRACKER": {
       "TITLE": "Expense Tracker",
-      "SUMMARY": "Income and expense tracker with validation, filters, LocalStorage persistence, and Chart.js summaries."
+      "SUMMARY": "Income and expense tracker with validated entries, filters, Chart.js summary and LocalStorage persistence."
     },
     "MOVIE_SEARCH": {
       "TITLE": "Movie Search",
-      "SUMMARY": "API-style movie search with genre filters, pagination, selected details, and loading, empty, and error states."
+      "SUMMARY": "Movie catalog with combined search and genre filters, pagination, a detail panel, and loading, empty and error states."
     },
     "REST_COUNTRIES": {
       "TITLE": "REST Countries",
-      "SUMMARY": "REST Countries style explorer with search, region filters, selected details, favorites, and theme-aware states."
+      "SUMMARY": "Country explorer with search, region filters, a detail panel with borders and languages, and saved favorites."
     },
     "CURRENCY_CONVERTER": {
       "TITLE": "Currency Converter",
@@ -130,23 +130,23 @@
     },
     "QUOTES_API": {
       "TITLE": "Quotes API",
-      "SUMMARY": "Quotes API style reader with random quote loading, favorites, retry states, and typewriter animation."
+      "SUMMARY": "Random quote reader with a reduced-motion-aware typewriter effect, favorites and retry handling."
     },
     "PROJECT_PLANNER": {
       "TITLE": "Project Planner",
-      "SUMMARY": "Legacy JavaScript planner migration with active and finished lanes, project movement, and contextual details."
+      "SUMMARY": "Kanban-style planner with validated project creation and drag-and-drop between active and finished lanes."
     },
     "DEV_LOGGER": {
       "TITLE": "Dev Logger",
-      "SUMMARY": "Legacy CRUD logger migrated with validated entries, level filters, search, and signal state."
+      "SUMMARY": "Developer log with validated CRUD, severity filters, search and computed counts per level."
     },
     "RECIPE_BOOK": {
       "TITLE": "Recipe Book",
-      "SUMMARY": "Legacy recipe list, detail, and shopping list workflows rebuilt with reactive forms and typed signal state."
+      "SUMMARY": "Recipe book with typed reactive forms, recipe details and one-click transfer of ingredients to a shopping list."
     },
     "FLASHCARDS": {
       "TITLE": "Flashcards",
-      "SUMMARY": "Study deck manager with reveal, correct/incorrect review, editing, shuffle, and LocalStorage persistence."
+      "SUMMARY": "Study decks with reveal, right/wrong review, editing, shuffle and LocalStorage persistence."
     },
     "TIME_TOOLS": {
       "TITLE": "Time Tools",
@@ -158,23 +158,23 @@
     },
     "MEMORY_GAME": {
       "TITLE": "Memory Game",
-      "SUMMARY": "Card matching game with shuffled pairs, difficulty levels, moves, timer, reset, and completion summary."
+      "SUMMARY": "Card-matching game with difficulty levels, move counter, timer and a completion summary."
     },
     "MATH_4_KIDS": {
       "TITLE": "Math 4 Kids",
-      "SUMMARY": "Arithmetic practice game with operation and difficulty selection, score, streak, timer, feedback, and restart."
+      "SUMMARY": "Arithmetic practice for kids with operation and difficulty choice, score, streak, timer and instant feedback."
     },
     "PHOTO_BOOK": {
       "TITLE": "Photo Book",
-      "SUMMARY": "Visual gallery with optimized Macedonia assets, filters, selected photo detail, autoplay slider, and keyboard controls."
+      "SUMMARY": "Photo gallery of North Macedonia with filters, grid and list views, an autoplay slider and arrow-key navigation."
     },
     "CLIENT_PANEL": {
       "TITLE": "Client Panel",
-      "SUMMARY": "Client workflow demo with list, detail, create, edit, delete, validation, totals, and LocalStorage persistence."
+      "SUMMARY": "Client management workflow with list, detail, create, edit and delete, validation, totals and LocalStorage persistence."
     },
     "CHAT_APP": {
       "TITLE": "Chat App",
-      "SUMMARY": "Static-safe chat demo with rooms, message timeline, search, connection state, validation, and LocalStorage persistence."
+      "SUMMARY": "Chat interface with searchable rooms, validated messages, unread counts, an offline mode and persisted history."
     }
   },
   "PROJECT_PLANNER": {
